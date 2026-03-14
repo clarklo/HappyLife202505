@@ -6,20 +6,19 @@
   <title>&#25104;&#37117;&#12539;&#20061;&#23528;&#28317;&#12539;&#37325;&#24950;&#26053;&#34892;&#26085;&#35352;</title>
   <style>
     :root {
-      --bg: #f2eadf;
-      --paper: rgba(255, 251, 245, 0.94);
-      --paper-strong: #fffdf8;
+      --bg: #efe3d4;
+      --paper: rgba(255, 251, 246, 0.94);
+      --paper-strong: #fffdf9;
       --ink: #2f241d;
-      --muted: #74665c;
-      --line: rgba(94, 73, 59, 0.12);
+      --muted: #705f54;
       --accent: #b95d3e;
-      --accent-2: #2c7062;
-      --shadow: 0 24px 60px rgba(66, 44, 31, 0.14);
+      --accent-2: #21685d;
+      --shadow: 0 22px 60px rgba(66, 44, 31, 0.14);
       --radius: 28px;
+      --line: rgba(90, 67, 52, 0.1);
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -27,106 +26,152 @@
       color: var(--ink);
       font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
       background:
-        radial-gradient(circle at top left, rgba(185, 93, 62, 0.18), transparent 26%),
-        radial-gradient(circle at top right, rgba(44, 112, 98, 0.18), transparent 24%),
-        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+        radial-gradient(circle at top left, rgba(185, 93, 62, 0.16), transparent 24%),
+        radial-gradient(circle at top right, rgba(33, 104, 93, 0.16), transparent 22%),
+        linear-gradient(180deg, #f8f1e8 0%, var(--bg) 100%);
     }
 
     .shell {
-      width: min(1120px, calc(100% - 28px));
+      width: min(1160px, calc(100% - 28px));
       margin: 0 auto;
-      padding: 28px 0 40px;
+      padding: 24px 0 44px;
+    }
+
+    .shell-block,
+    .day-header,
+    .photo-card {
+      background: var(--paper);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.56);
     }
 
     .hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(255, 252, 247, 0.96), rgba(247, 241, 232, 0.92));
+      min-height: 460px;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(180deg, rgba(18, 16, 14, 0.16), rgba(18, 16, 14, 0.62)),
+        url('images/P_20250531_153527.jpg') center/cover no-repeat;
       border-radius: 36px;
       box-shadow: var(--shadow);
-      padding: 28px 22px 26px;
-      border: 1px solid rgba(255,255,255,0.5);
+      padding: 28px;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto -60px -80px auto;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(185, 93, 62, 0.14), transparent 70%);
+    .hero-card {
+      width: min(100%, 720px);
+      background: rgba(255, 251, 246, 0.88);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 22px 20px;
+      border: 1px solid rgba(255,255,255,0.58);
     }
 
     .eyebrow {
       margin: 0 0 8px;
       color: var(--accent);
-      font-weight: 700;
-      letter-spacing: 0.14em;
       font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.14em;
     }
 
-    h1, h2 {
+    h1, h2, h3 {
       margin: 0;
       line-height: 1.1;
       letter-spacing: 0.02em;
     }
 
     h1 {
-      font-size: clamp(34px, 6vw, 58px);
-      max-width: 12ch;
+      font-size: clamp(32px, 6vw, 58px);
+      max-width: 11ch;
     }
 
-    .hero p {
-      margin: 14px 0 0;
-      max-width: 52rem;
+    .hero-card p {
+      margin: 12px 0 0;
       color: var(--muted);
-      font-size: 16px;
-      line-height: 1.8;
+      line-height: 1.85;
+      font-size: 15px;
     }
 
-    .destinations,
-    .day-section {
+    .hero-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .section {
       margin-top: 22px;
     }
 
-    .destinations {
+    .section-heading {
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 38px);
+    }
+
+    .destination-grid,
+    .companion-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
     }
 
-    .destination,
-    .day-header,
-    .photo-card {
+    .destination-card,
+    .companion-card {
       background: var(--paper);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.55);
-    }
-
-    .destination {
       padding: 20px 18px;
+      border: 1px solid rgba(255,255,255,0.56);
     }
 
-    .destination h2,
-    .day-header h2 {
-      font-size: clamp(24px, 4vw, 34px);
+    .destination-card h3,
+    .companion-card h3 {
+      font-size: 24px;
       margin-bottom: 10px;
     }
 
-    .destination p:last-child,
-    .day-header p:last-child {
+    .destination-card p,
+    .companion-card p,
+    .day-header p {
       margin: 0;
       color: var(--muted);
       line-height: 1.85;
       font-size: 15px;
     }
 
+    .companions {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.1)),
+        transparent;
+      padding: 20px;
+    }
+
     .day-header {
       padding: 22px 20px;
       margin-bottom: 14px;
+    }
+
+    .day-header h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin-bottom: 10px;
     }
 
     .masonry {
@@ -147,7 +192,7 @@
       height: auto;
       display: block;
       border-radius: 18px;
-      background: #f3ede4;
+      background: #f2ede4;
     }
 
     .photo-card figcaption {
@@ -170,16 +215,18 @@
     }
 
     .viewer-panel {
-      width: min(100%, 980px);
+      width: min(100%, 1120px);
     }
 
     .viewer-image {
-      width: 100%;
-      max-height: calc(100vh - 130px);
-      object-fit: contain;
       display: block;
+      width: auto;
+      height: auto;
+      max-width: min(1024px, calc(100vw - 36px));
+      max-height: min(768px, calc(100vh - 150px));
+      margin: 0 auto;
       border-radius: 24px;
-      background: #1c1714;
+      background: #1a1511;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
     }
 
@@ -187,7 +234,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin-top: 10px;
       color: #fff8ef;
       font-size: 14px;
@@ -199,14 +246,21 @@
       flex-wrap: wrap;
     }
 
-    .viewer-actions button {
+    .viewer-actions button,
+    .viewer-actions a {
       appearance: none;
       border: 0;
       border-radius: 999px;
       background: rgba(255,255,255,0.14);
       color: white;
+      text-decoration: none;
       padding: 10px 14px;
       font: inherit;
+    }
+
+    .viewer-actions a {
+      display: inline-flex;
+      align-items: center;
     }
 
     @media (min-width: 768px) {
@@ -217,1143 +271,1193 @@
       }
     }
 
-    @media (min-width: 1040px) {
+    @media (min-width: 1080px) {
       .masonry { columns: 4; }
     }
 
     @media (max-width: 640px) {
-      .shell { width: calc(100% - 20px); padding-top: 18px; }
-      .hero { padding: 22px 16px; border-radius: 28px; }
+      .shell {
+        width: calc(100% - 20px);
+        padding-top: 18px;
+      }
+
+      .hero {
+        min-height: 380px;
+        padding: 16px;
+      }
+
+      .hero-card {
+        padding: 18px 16px;
+      }
+
+      .companions {
+        padding: 16px;
+      }
+
       .masonry { columns: 1; }
-      .viewer-bar { align-items: flex-start; flex-direction: column; }
+      .viewer-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
 <body>
   <main class="shell">
     <section class="hero">
-      <p class="eyebrow">&#25226;&#26053;&#34892;&#20570;&#25104;&#19968;&#31687;&#32178;&#35468;</p>
-      <h1>&#25104;&#37117;&#12539;&#20061;&#23528;&#28317;&#12539;&#37325;&#24950;</h1>
-      <p>&#36889;&#26159; 2025/05/28 &#21040; 2025/06/03 &#30340;&#26053;&#34892;&#26085;&#35352;&#29256;&#30456;&#31751;&#65292;&#25226; 260 &#24373;&#29031;&#29255;&#25353;&#29031;&#26085;&#26399;&#37325;&#26032;&#25972;&#29702;&#12290;&#29031;&#29255;&#24050;&#20445;&#30041;&#27491;&#30906;&#26059;&#36681;&#26041;&#21521;&#65292;&#20006;&#32302;&#25104;&#36969;&#21512;&#25163;&#27231;&#20998;&#20139;&#30340;&#22823;&#23567;&#12290;</p>
+      <div class="hero-card">
+        <p class="eyebrow">&#26053;&#34892;&#32178;&#35468;</p>
+        <h1>&#25104;&#37117;&#12539;&#20061;&#23528;&#28317;&#12539;&#37325;&#24950;</h1>
+        <p>&#36889;&#26159; 2025/05/28 &#21040; 2025/06/03 &#30340;&#26053;&#34892;&#26085;&#35352;&#12290;&#21644;&#22283;&#20013;&#22909;&#26379;&#21451;&#12289;&#24351;&#24351;&#19968;&#36215;&#24478;&#25104;&#37117;&#36208;&#21040;&#20061;&#23528;&#28317;&#65292;&#20877;&#25563;&#22478;&#21040;&#37325;&#24950;&#65292;&#25226; 260 &#24373;&#29031;&#29255;&#25972;&#29702;&#25104;&#19968;&#38913;&#21487;&#20197;&#22312;&#25163;&#27231;&#19978;&#24930;&#24930;&#31245;&#30340;&#26053;&#34892;&#32178;&#35468;&#12290;</p>
+        <div class="hero-meta">
+          <span>2025/05/28 - 2025/06/03</span>
+          <span>260 &#24373;&#29031;&#29255;</span>
+          <span>&#40670;&#38283;&#21487;&#30475;&#21407;&#22294;</span>
+        </div>
+      </div>
     </section>
 
-    <section class="destinations">
-      <article class="destination">
-        <p class="eyebrow">&#26053;&#36938;&#22320;&#40670; 01</p>
-        <h2>&#25104;&#37117;</h2>
-        <p>&#25104;&#37117;&#26159;&#22235;&#24029;&#30340;&#29983;&#27963;&#24863;&#20195;&#34920;&#22478;&#24066;&#65292;&#19968;&#37002;&#21487;&#20197;&#30475;&#21040;&#33590;&#39208;&#12289;&#32769;&#34903;&#12289;&#32654;&#39135;&#21644;&#24930;&#24930;&#30340;&#30003;&#27963;&#31680;&#22863;&#12290;&#20570;&#28858;&#36889;&#27425;&#34892;&#31243;&#30340;&#36215;&#40670;&#21644;&#20013;&#32380;&#31449;&#65292;&#23427;&#24456;&#36969;&#21512;&#29992;&#20358;&#36319;&#32769;&#26379;&#21451;&#24930;&#24930;&#36208;&#12289;&#24930;&#24930;&#21507;&#65292;&#25226;&#26053;&#34892;&#30340;&#27683;&#27675;&#20808;&#19981;&#24613;&#19981;&#24464;&#22320;&#25171;&#38283;&#12290;</p>
-      </article>
-      <article class="destination">
-        <p class="eyebrow">&#26053;&#36938;&#22320;&#40670; 02</p>
-        <h2>&#20061;&#23528;&#28317;</h2>
-        <p>&#20061;&#23528;&#28317;&#20197;&#39640;&#23665;&#28023;&#23376;&#12289;&#24425;&#27744;&#12289;&#28611;&#24067;&#21644;&#26862;&#26519;&#32862;&#21517;&#65292;&#29031;&#29255;&#24456;&#23481;&#26131;&#25293;&#20986;&#39006;&#20284;&#26126;&#20449;&#29255;&#30340;&#24863;&#35258;&#12290;&#36889;&#31278;&#22320;&#26041;&#30340;&#32654;&#65292;&#36890;&#24120;&#26159;&#38656;&#35201;&#20146;&#33258;&#36208;&#19968;&#27573;&#36335;&#25165;&#26371;&#26356;&#26377;&#35760;&#25014;&#40670;&#30340;&#65292;&#20063;&#24456;&#36969;&#21512;&#36319;&#22909;&#21451;&#19968;&#36215;&#25226;&#39118;&#26223;&#21644;&#20154;&#37117;&#25293;&#19979;&#20358;&#12290;</p>
-      </article>
-      <article class="destination">
-        <p class="eyebrow">&#26053;&#36938;&#22320;&#40670; 03</p>
-        <h2>&#37325;&#24950;</h2>
-        <p>&#37325;&#24950;&#30340;&#39749;&#21147;&#22312;&#26044;&#23427;&#30340;&#23665;&#22478;&#23652;&#27425;&#21644;&#22812;&#33394;&#12290;&#38542;&#30528;&#22320;&#24418;&#19978;&#19979;&#31359;&#26797;&#30340;&#34903;&#36947;&#65292;&#29105;&#39711;&#30340;&#32654;&#39135;&#21644;&#31435;&#39636;&#30340;&#22478;&#24066;&#26223;&#35264;&#65292;&#24456;&#36969;&#21512;&#20570;&#26053;&#34892;&#26411;&#27573;&#30340;&#32080;&#23614;&#12290;&#31680;&#22863;&#26371;&#24478;&#30333;&#22825;&#19968;&#36335;&#24310;&#32396;&#21040;&#26202;&#19978;&#65292;&#24456;&#23481;&#26131;&#30041;&#19979;&#33288;&#22894;&#21448;&#36064;&#23500;&#30340;&#30059;&#38754;&#12290;</p>
-      </article>
+    <section class="section shell-block companions">
+      <div class="section-heading">
+        <p class="eyebrow">&#26053;&#20276;&#31680;&#28857;</p>
+        <h2>&#36889;&#36291;&#26053;&#34892;&#30340;&#20154;</h2>
+      </div>
+      <div class="companion-grid">
+        <article class="companion-card">
+          <h3>&#25105;</h3>
+          <p>&#25226;&#27599;&#22825;&#30340;&#26085;&#24120;&#12289;&#39131;&#27231;&#31383;&#26223;&#12289;&#21512;&#29031;&#21644;&#38568;&#25163;&#25293;&#37117;&#20445;&#23384;&#19979;&#20358;&#30340;&#37027;&#20491;&#20154;&#12290;</p>
+        </article>
+        <article class="companion-card">
+          <h3>&#22283;&#20013;&#22909;&#26379;&#21451;&#20497;</h3>
+          <p>&#19968;&#36215;&#38263;&#22823;&#30340;&#32769;&#26379;&#21451;&#65292;&#35731;&#36889;&#36291;&#26053;&#34892;&#19981;&#21482;&#26159;&#30475;&#26223;&#65292;&#20063;&#20687;&#19968;&#22580;&#25226;&#26178;&#38291;&#34917;&#22238;&#20358;&#30340;&#37325;&#32858;&#12290;</p>
+        </article>
+        <article class="companion-card">
+          <h3>&#25105;&#24351;</h3>
+          <p>&#19968;&#36215;&#36208;&#23436;&#25104;&#24066;&#12289;&#23665;&#27700;&#21644;&#36554;&#31449;&#30340;&#26053;&#20276;&#65292;&#20063;&#35731;&#29694;&#22580;&#30340;&#21512;&#29031;&#22810;&#20102;&#19968;&#31278;&#23478;&#20154;&#24863;&#12290;</p>
+        </article>
+      </div>
     </section>
 
-    <section class="day-section">
+    <section class="section shell-block">
+      <div class="section-heading">
+        <p class="eyebrow">&#22478;&#24066;&#23567;&#20171;&#32057;</p>
+        <h2>&#36889;&#36291;&#26053;&#34892;&#32147;&#36942;&#30340;&#19977;&#24231;&#22478;&#24066;</h2>
+      </div>
+      <div class="destination-grid">
+        <article class="destination-card">
+          <h3>&#25104;&#37117;</h3>
+          <p>&#25104;&#37117;&#30340;&#39749;&#21147;&#22312;&#26044;&#23427;&#30340;&#24930;&#31680;&#22863;&#12290;&#19968;&#37002;&#21487;&#20197;&#21507;&#21040;&#20154;&#24819;&#24565;&#30340;&#39135;&#29289;&#65292;&#20063;&#21487;&#20197;&#22312;&#32769;&#34903;&#21644;&#33590;&#39208;&#20043;&#38291;&#24930;&#24930;&#26187;&#21435;&#12290;&#20570;&#28858;&#36889;&#36291;&#34892;&#31243;&#30340;&#38283;&#22580;&#65292;&#23427;&#25226;&#22823;&#23478;&#30340;&#27493;&#35519;&#24478;&#26085;&#24120;&#20999;&#25563;&#21040;&#26053;&#34892;&#27169;&#24335;&#12290;</p>
+        </article>
+        <article class="destination-card">
+          <h3>&#20061;&#23528;&#28317;</h3>
+          <p>&#20061;&#23528;&#28317;&#30340;&#29031;&#29255;&#24456;&#23481;&#26131;&#35731;&#20154;&#35492;&#20197;&#28858;&#21152;&#20102;&#28670;&#37857;&#65292;&#20294;&#20182;&#30340;&#27700;&#33394;&#21644;&#23665;&#26223;&#23601;&#26159;&#26377;&#37027;&#40636;&#28165;&#28588;&#21448;&#40202;&#21644;&#12290;&#25226;&#23427;&#25918;&#22312;&#26053;&#34892;&#30340;&#20013;&#27573;&#65292;&#21083;&#22909;&#35731;&#25972;&#36291;&#26053;&#34892;&#22810;&#20102;&#19968;&#31278;&#24320;&#38320;&#35211;&#23665;&#30340;&#24863;&#35258;&#12290;</p>
+        </article>
+        <article class="destination-card">
+          <h3>&#37325;&#24950;</h3>
+          <p>&#37325;&#24950;&#21063;&#26159;&#21478;&#19968;&#31278;&#23436;&#20840;&#19981;&#19968;&#27171;&#30340;&#39749;&#21147;&#65306;&#23665;&#22478;&#12289;&#36629;&#36556;&#12289;&#38470;&#22369;&#12289;&#22812;&#26223;&#65292;&#27683;&#27675;&#24478;&#30333;&#22825;&#19968;&#30452;&#24310;&#32396;&#21040;&#26202;&#19978;&#12290;&#20570;&#28858;&#26053;&#31243;&#24460;&#27573;&#30340;&#22320;&#40670;&#65292;&#23427;&#35731;&#25972;&#26412;&#30456;&#31751;&#26377;&#20102;&#26356;&#31435;&#39636;&#30340;&#32080;&#23614;&#12290;</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section day-section">
       <div class="day-header">
         <p class="eyebrow">&#26053;&#34892;&#26085;&#35352;</p>
         <h2>Day 1 | &#21855;&#31243;&#65292;&#24478;&#27231;&#22580;&#21040;&#25104;&#37117;</h2>
-        <p>&#24478;&#20986;&#30332;&#21040;&#25269;&#36948;&#30340;&#31532;&#19968;&#22825;&#65292;&#26377;&#39131;&#27231;&#19978;&#30340;&#36032;&#35468;&#12289;&#27231;&#22580;&#30340;&#27597;&#32317;&#24863;&#65292;&#20063;&#26377;&#27491;&#24335;&#38283;&#22987;&#26053;&#34892;&#30340;&#33288;&#22894;&#12290;&#36889;&#22825;&#20849;&#35352;&#37636;&#20102; 42 &#24373;&#29031;&#29255;&#12290;</p>
+        <p>&#26053;&#34892;&#24478;&#27231;&#22580;&#30340;&#26089;&#29677;&#38283;&#22987;&#65292;&#24478;&#39131;&#27231;&#39284;&#12289;&#36774;&#20844;&#26799;&#21040;&#25269;&#36948;&#30340;&#31532;&#19968;&#24373;&#21512;&#29031;&#65292;&#37117;&#26159;&#36889;&#36291;&#26053;&#31243;&#30340;&#38283;&#22580;&#30333;&#12290;&#20170;&#22825;&#35760;&#37636;&#20102; 42 &#24373;&#29031;&#29255;&#12290;</p>
       </div>
       <div class="masonry">
-          <figure class="photo-card" data-src="images/P_20250528_062011.jpg" data-caption="2025/05/28 06:20:11">
-            <img loading="lazy" src="images/P_20250528_062011.jpg" alt="2025/05/28 06:20:11" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_062011.jpg" data-preview="images/P_20250528_062011.jpg" data-caption="2025/05/28 06:20:11">
+            <img loading="lazy" src="images/P_20250528_062011.jpg" alt="2025/05/28 06:20:11" width="960" height="1280">
             <figcaption>2025/05/28 06:20:11</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_063203.jpg" data-caption="2025/05/28 06:32:03">
-            <img loading="lazy" src="images/P_20250528_063203.jpg" alt="2025/05/28 06:32:03" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_063203.jpg" data-preview="images/P_20250528_063203.jpg" data-caption="2025/05/28 06:32:03">
+            <img loading="lazy" src="images/P_20250528_063203.jpg" alt="2025/05/28 06:32:03" width="1280" height="960">
             <figcaption>2025/05/28 06:32:03</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_070843.jpg" data-caption="2025/05/28 07:08:43">
-            <img loading="lazy" src="images/P_20250528_070843.jpg" alt="2025/05/28 07:08:43" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_070843.jpg" data-preview="images/P_20250528_070843.jpg" data-caption="2025/05/28 07:08:43">
+            <img loading="lazy" src="images/P_20250528_070843.jpg" alt="2025/05/28 07:08:43" width="1280" height="960">
             <figcaption>2025/05/28 07:08:43</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_070850.jpg" data-caption="2025/05/28 07:08:50">
-            <img loading="lazy" src="images/P_20250528_070850.jpg" alt="2025/05/28 07:08:50" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_070850.jpg" data-preview="images/P_20250528_070850.jpg" data-caption="2025/05/28 07:08:50">
+            <img loading="lazy" src="images/P_20250528_070850.jpg" alt="2025/05/28 07:08:50" width="1280" height="960">
             <figcaption>2025/05/28 07:08:50</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_091117.jpg" data-caption="2025/05/28 09:11:17">
-            <img loading="lazy" src="images/P_20250528_091117.jpg" alt="2025/05/28 09:11:17" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_091117.jpg" data-preview="images/P_20250528_091117.jpg" data-caption="2025/05/28 09:11:17">
+            <img loading="lazy" src="images/P_20250528_091117.jpg" alt="2025/05/28 09:11:17" width="960" height="1280">
             <figcaption>2025/05/28 09:11:17</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_092552.jpg" data-caption="2025/05/28 09:25:52">
-            <img loading="lazy" src="images/P_20250528_092552.jpg" alt="2025/05/28 09:25:52" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_092552.jpg" data-preview="images/P_20250528_092552.jpg" data-caption="2025/05/28 09:25:52">
+            <img loading="lazy" src="images/P_20250528_092552.jpg" alt="2025/05/28 09:25:52" width="960" height="1280">
             <figcaption>2025/05/28 09:25:52</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_092559.jpg" data-caption="2025/05/28 09:25:59">
-            <img loading="lazy" src="images/P_20250528_092559.jpg" alt="2025/05/28 09:25:59" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_092559.jpg" data-preview="images/P_20250528_092559.jpg" data-caption="2025/05/28 09:25:59">
+            <img loading="lazy" src="images/P_20250528_092559.jpg" alt="2025/05/28 09:25:59" width="960" height="1280">
             <figcaption>2025/05/28 09:25:59</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_094208.jpg" data-caption="2025/05/28 09:42:08">
-            <img loading="lazy" src="images/P_20250528_094208.jpg" alt="2025/05/28 09:42:08" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_094208.jpg" data-preview="images/P_20250528_094208.jpg" data-caption="2025/05/28 09:42:08">
+            <img loading="lazy" src="images/P_20250528_094208.jpg" alt="2025/05/28 09:42:08" width="960" height="1280">
             <figcaption>2025/05/28 09:42:08</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_094213.jpg" data-caption="2025/05/28 09:42:13">
-            <img loading="lazy" src="images/P_20250528_094213.jpg" alt="2025/05/28 09:42:13" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_094213.jpg" data-preview="images/P_20250528_094213.jpg" data-caption="2025/05/28 09:42:13">
+            <img loading="lazy" src="images/P_20250528_094213.jpg" alt="2025/05/28 09:42:13" width="960" height="1280">
             <figcaption>2025/05/28 09:42:13</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_095352.jpg" data-caption="2025/05/28 09:53:52">
-            <img loading="lazy" src="images/P_20250528_095352.jpg" alt="2025/05/28 09:53:52" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_095352.jpg" data-preview="images/P_20250528_095352.jpg" data-caption="2025/05/28 09:53:52">
+            <img loading="lazy" src="images/P_20250528_095352.jpg" alt="2025/05/28 09:53:52" width="960" height="1280">
             <figcaption>2025/05/28 09:53:52</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_095354.jpg" data-caption="2025/05/28 09:53:54">
-            <img loading="lazy" src="images/P_20250528_095354.jpg" alt="2025/05/28 09:53:54" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_095354.jpg" data-preview="images/P_20250528_095354.jpg" data-caption="2025/05/28 09:53:54">
+            <img loading="lazy" src="images/P_20250528_095354.jpg" alt="2025/05/28 09:53:54" width="960" height="1280">
             <figcaption>2025/05/28 09:53:54</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_103357.jpg" data-caption="2025/05/28 10:33:57">
-            <img loading="lazy" src="images/P_20250528_103357.jpg" alt="2025/05/28 10:33:57" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_103357.jpg" data-preview="images/P_20250528_103357.jpg" data-caption="2025/05/28 10:33:57">
+            <img loading="lazy" src="images/P_20250528_103357.jpg" alt="2025/05/28 10:33:57" width="960" height="1280">
             <figcaption>2025/05/28 10:33:57</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_103416.jpg" data-caption="2025/05/28 10:34:16">
-            <img loading="lazy" src="images/P_20250528_103416.jpg" alt="2025/05/28 10:34:16" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_103416.jpg" data-preview="images/P_20250528_103416.jpg" data-caption="2025/05/28 10:34:16">
+            <img loading="lazy" src="images/P_20250528_103416.jpg" alt="2025/05/28 10:34:16" width="960" height="1280">
             <figcaption>2025/05/28 10:34:16</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_105356.jpg" data-caption="2025/05/28 10:53:56">
-            <img loading="lazy" src="images/P_20250528_105356.jpg" alt="2025/05/28 10:53:56" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_105356.jpg" data-preview="images/P_20250528_105356.jpg" data-caption="2025/05/28 10:53:56">
+            <img loading="lazy" src="images/P_20250528_105356.jpg" alt="2025/05/28 10:53:56" width="960" height="1280">
             <figcaption>2025/05/28 10:53:56</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_105403.jpg" data-caption="2025/05/28 10:54:03">
-            <img loading="lazy" src="images/P_20250528_105403.jpg" alt="2025/05/28 10:54:03" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_105403.jpg" data-preview="images/P_20250528_105403.jpg" data-caption="2025/05/28 10:54:03">
+            <img loading="lazy" src="images/P_20250528_105403.jpg" alt="2025/05/28 10:54:03" width="960" height="1280">
             <figcaption>2025/05/28 10:54:03</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_113543.jpg" data-caption="2025/05/28 11:35:43">
-            <img loading="lazy" src="images/P_20250528_113543.jpg" alt="2025/05/28 11:35:43" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_113543.jpg" data-preview="images/P_20250528_113543.jpg" data-caption="2025/05/28 11:35:43">
+            <img loading="lazy" src="images/P_20250528_113543.jpg" alt="2025/05/28 11:35:43" width="960" height="1280">
             <figcaption>2025/05/28 11:35:43</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_125205.jpg" data-caption="2025/05/28 12:52:05">
-            <img loading="lazy" src="images/P_20250528_125205.jpg" alt="2025/05/28 12:52:05" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_125205.jpg" data-preview="images/P_20250528_125205.jpg" data-caption="2025/05/28 12:52:05">
+            <img loading="lazy" src="images/P_20250528_125205.jpg" alt="2025/05/28 12:52:05" width="960" height="1280">
             <figcaption>2025/05/28 12:52:05</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_132309.jpg" data-caption="2025/05/28 13:23:09">
-            <img loading="lazy" src="images/P_20250528_132309.jpg" alt="2025/05/28 13:23:09" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_132309.jpg" data-preview="images/P_20250528_132309.jpg" data-caption="2025/05/28 13:23:09">
+            <img loading="lazy" src="images/P_20250528_132309.jpg" alt="2025/05/28 13:23:09" width="960" height="1280">
             <figcaption>2025/05/28 13:23:09</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_132309_1.jpg" data-caption="2025/05/28 13:23:09">
-            <img loading="lazy" src="images/P_20250528_132309_1.jpg" alt="2025/05/28 13:23:09" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_132309_1.jpg" data-preview="images/P_20250528_132309_1.jpg" data-caption="2025/05/28 13:23:09">
+            <img loading="lazy" src="images/P_20250528_132309_1.jpg" alt="2025/05/28 13:23:09" width="960" height="1280">
             <figcaption>2025/05/28 13:23:09</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_132311.jpg" data-caption="2025/05/28 13:23:11">
-            <img loading="lazy" src="images/P_20250528_132311.jpg" alt="2025/05/28 13:23:11" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_132311.jpg" data-preview="images/P_20250528_132311.jpg" data-caption="2025/05/28 13:23:11">
+            <img loading="lazy" src="images/P_20250528_132311.jpg" alt="2025/05/28 13:23:11" width="960" height="1280">
             <figcaption>2025/05/28 13:23:11</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_132311_1.jpg" data-caption="2025/05/28 13:23:11">
-            <img loading="lazy" src="images/P_20250528_132311_1.jpg" alt="2025/05/28 13:23:11" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_132311_1.jpg" data-preview="images/P_20250528_132311_1.jpg" data-caption="2025/05/28 13:23:11">
+            <img loading="lazy" src="images/P_20250528_132311_1.jpg" alt="2025/05/28 13:23:11" width="960" height="1280">
             <figcaption>2025/05/28 13:23:11</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_134040.jpg" data-caption="2025/05/28 13:40:40">
-            <img loading="lazy" src="images/P_20250528_134040.jpg" alt="2025/05/28 13:40:40" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_134040.jpg" data-preview="images/P_20250528_134040.jpg" data-caption="2025/05/28 13:40:40">
+            <img loading="lazy" src="images/P_20250528_134040.jpg" alt="2025/05/28 13:40:40" width="960" height="1280">
             <figcaption>2025/05/28 13:40:40</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_143454.jpg" data-caption="2025/05/28 14:34:54">
-            <img loading="lazy" src="images/P_20250528_143454.jpg" alt="2025/05/28 14:34:54" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_143454.jpg" data-preview="images/P_20250528_143454.jpg" data-caption="2025/05/28 14:34:54">
+            <img loading="lazy" src="images/P_20250528_143454.jpg" alt="2025/05/28 14:34:54" width="960" height="1280">
             <figcaption>2025/05/28 14:34:54</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_143456.jpg" data-caption="2025/05/28 14:34:56">
-            <img loading="lazy" src="images/P_20250528_143456.jpg" alt="2025/05/28 14:34:56" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_143456.jpg" data-preview="images/P_20250528_143456.jpg" data-caption="2025/05/28 14:34:56">
+            <img loading="lazy" src="images/P_20250528_143456.jpg" alt="2025/05/28 14:34:56" width="960" height="1280">
             <figcaption>2025/05/28 14:34:56</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_143503.jpg" data-caption="2025/05/28 14:35:03">
-            <img loading="lazy" src="images/P_20250528_143503.jpg" alt="2025/05/28 14:35:03" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_143503.jpg" data-preview="images/P_20250528_143503.jpg" data-caption="2025/05/28 14:35:03">
+            <img loading="lazy" src="images/P_20250528_143503.jpg" alt="2025/05/28 14:35:03" width="960" height="1280">
             <figcaption>2025/05/28 14:35:03</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_152445.jpg" data-caption="2025/05/28 15:24:45">
-            <img loading="lazy" src="images/P_20250528_152445.jpg" alt="2025/05/28 15:24:45" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_152445.jpg" data-preview="images/P_20250528_152445.jpg" data-caption="2025/05/28 15:24:45">
+            <img loading="lazy" src="images/P_20250528_152445.jpg" alt="2025/05/28 15:24:45" width="1280" height="960">
             <figcaption>2025/05/28 15:24:45</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_153214.jpg" data-caption="2025/05/28 15:32:14">
-            <img loading="lazy" src="images/P_20250528_153214.jpg" alt="2025/05/28 15:32:14" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_153214.jpg" data-preview="images/P_20250528_153214.jpg" data-caption="2025/05/28 15:32:14">
+            <img loading="lazy" src="images/P_20250528_153214.jpg" alt="2025/05/28 15:32:14" width="960" height="1280">
             <figcaption>2025/05/28 15:32:14</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_154007.jpg" data-caption="2025/05/28 15:40:07">
-            <img loading="lazy" src="images/P_20250528_154007.jpg" alt="2025/05/28 15:40:07" width="640" height="360">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_154007.jpg" data-preview="images/P_20250528_154007.jpg" data-caption="2025/05/28 15:40:07">
+            <img loading="lazy" src="images/P_20250528_154007.jpg" alt="2025/05/28 15:40:07" width="1280" height="720">
             <figcaption>2025/05/28 15:40:07</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_154014.jpg" data-caption="2025/05/28 15:40:14">
-            <img loading="lazy" src="images/P_20250528_154014.jpg" alt="2025/05/28 15:40:14" width="640" height="360">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_154014.jpg" data-preview="images/P_20250528_154014.jpg" data-caption="2025/05/28 15:40:14">
+            <img loading="lazy" src="images/P_20250528_154014.jpg" alt="2025/05/28 15:40:14" width="1280" height="720">
             <figcaption>2025/05/28 15:40:14</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_154103.jpg" data-caption="2025/05/28 15:41:03">
-            <img loading="lazy" src="images/P_20250528_154103.jpg" alt="2025/05/28 15:41:03" width="640" height="360">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_154103.jpg" data-preview="images/P_20250528_154103.jpg" data-caption="2025/05/28 15:41:03">
+            <img loading="lazy" src="images/P_20250528_154103.jpg" alt="2025/05/28 15:41:03" width="1280" height="720">
             <figcaption>2025/05/28 15:41:03</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_154321.jpg" data-caption="2025/05/28 15:43:21">
-            <img loading="lazy" src="images/P_20250528_154321.jpg" alt="2025/05/28 15:43:21" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_154321.jpg" data-preview="images/P_20250528_154321.jpg" data-caption="2025/05/28 15:43:21">
+            <img loading="lazy" src="images/P_20250528_154321.jpg" alt="2025/05/28 15:43:21" width="960" height="1280">
             <figcaption>2025/05/28 15:43:21</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_155032.jpg" data-caption="2025/05/28 15:50:32">
-            <img loading="lazy" src="images/P_20250528_155032.jpg" alt="2025/05/28 15:50:32" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_155032.jpg" data-preview="images/P_20250528_155032.jpg" data-caption="2025/05/28 15:50:32">
+            <img loading="lazy" src="images/P_20250528_155032.jpg" alt="2025/05/28 15:50:32" width="960" height="1280">
             <figcaption>2025/05/28 15:50:32</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_174706.jpg" data-caption="2025/05/28 17:47:06">
-            <img loading="lazy" src="images/P_20250528_174706.jpg" alt="2025/05/28 17:47:06" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_174706.jpg" data-preview="images/P_20250528_174706.jpg" data-caption="2025/05/28 17:47:06">
+            <img loading="lazy" src="images/P_20250528_174706.jpg" alt="2025/05/28 17:47:06" width="960" height="1280">
             <figcaption>2025/05/28 17:47:06</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_174719.jpg" data-caption="2025/05/28 17:47:19">
-            <img loading="lazy" src="images/P_20250528_174719.jpg" alt="2025/05/28 17:47:19" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_174719.jpg" data-preview="images/P_20250528_174719.jpg" data-caption="2025/05/28 17:47:19">
+            <img loading="lazy" src="images/P_20250528_174719.jpg" alt="2025/05/28 17:47:19" width="1280" height="960">
             <figcaption>2025/05/28 17:47:19</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_174731.jpg" data-caption="2025/05/28 17:47:31">
-            <img loading="lazy" src="images/P_20250528_174731.jpg" alt="2025/05/28 17:47:31" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_174731.jpg" data-preview="images/P_20250528_174731.jpg" data-caption="2025/05/28 17:47:31">
+            <img loading="lazy" src="images/P_20250528_174731.jpg" alt="2025/05/28 17:47:31" width="1280" height="960">
             <figcaption>2025/05/28 17:47:31</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_181454.jpg" data-caption="2025/05/28 18:14:54">
-            <img loading="lazy" src="images/P_20250528_181454.jpg" alt="2025/05/28 18:14:54" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_181454.jpg" data-preview="images/P_20250528_181454.jpg" data-caption="2025/05/28 18:14:54">
+            <img loading="lazy" src="images/P_20250528_181454.jpg" alt="2025/05/28 18:14:54" width="960" height="1280">
             <figcaption>2025/05/28 18:14:54</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_184710.jpg" data-caption="2025/05/28 18:47:10">
-            <img loading="lazy" src="images/P_20250528_184710.jpg" alt="2025/05/28 18:47:10" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_184710.jpg" data-preview="images/P_20250528_184710.jpg" data-caption="2025/05/28 18:47:10">
+            <img loading="lazy" src="images/P_20250528_184710.jpg" alt="2025/05/28 18:47:10" width="1280" height="960">
             <figcaption>2025/05/28 18:47:10</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_184747.jpg" data-caption="2025/05/28 18:47:47">
-            <img loading="lazy" src="images/P_20250528_184747.jpg" alt="2025/05/28 18:47:47" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_184747.jpg" data-preview="images/P_20250528_184747.jpg" data-caption="2025/05/28 18:47:47">
+            <img loading="lazy" src="images/P_20250528_184747.jpg" alt="2025/05/28 18:47:47" width="1280" height="960">
             <figcaption>2025/05/28 18:47:47</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_211921.jpg" data-caption="2025/05/28 21:19:21">
-            <img loading="lazy" src="images/P_20250528_211921.jpg" alt="2025/05/28 21:19:21" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_211921.jpg" data-preview="images/P_20250528_211921.jpg" data-caption="2025/05/28 21:19:21">
+            <img loading="lazy" src="images/P_20250528_211921.jpg" alt="2025/05/28 21:19:21" width="960" height="1280">
             <figcaption>2025/05/28 21:19:21</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_213749.jpg" data-caption="2025/05/28 21:37:49">
-            <img loading="lazy" src="images/P_20250528_213749.jpg" alt="2025/05/28 21:37:49" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_213749.jpg" data-preview="images/P_20250528_213749.jpg" data-caption="2025/05/28 21:37:49">
+            <img loading="lazy" src="images/P_20250528_213749.jpg" alt="2025/05/28 21:37:49" width="960" height="1280">
             <figcaption>2025/05/28 21:37:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_214452.jpg" data-caption="2025/05/28 21:44:52">
-            <img loading="lazy" src="images/P_20250528_214452.jpg" alt="2025/05/28 21:44:52" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_214452.jpg" data-preview="images/P_20250528_214452.jpg" data-caption="2025/05/28 21:44:52">
+            <img loading="lazy" src="images/P_20250528_214452.jpg" alt="2025/05/28 21:44:52" width="960" height="1280">
             <figcaption>2025/05/28 21:44:52</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250528_214950.jpg" data-caption="2025/05/28 21:49:50">
-            <img loading="lazy" src="images/P_20250528_214950.jpg" alt="2025/05/28 21:49:50" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250528_214950.jpg" data-preview="images/P_20250528_214950.jpg" data-caption="2025/05/28 21:49:50">
+            <img loading="lazy" src="images/P_20250528_214950.jpg" alt="2025/05/28 21:49:50" width="960" height="1280">
             <figcaption>2025/05/28 21:49:50</figcaption>
           </figure>
       </div>
     </section>
-    <section class="day-section">
+    <section class="section day-section">
       <div class="day-header">
         <p class="eyebrow">&#26053;&#34892;&#26085;&#35352;</p>
-        <h2>Day 2 | &#22478;&#24066;&#31680;&#22863;&#33287;&#20986;&#30332;&#21069;&#30340;&#31680;&#22863;</h2>
-        <p>&#31532;&#20108;&#22825;&#30340;&#31680;&#22863;&#26356;&#22810;&#65292;&#24478;&#35282;&#33394;&#21512;&#29031;&#21040;&#22823;&#34903;&#23567;&#24055;&#30340;&#38568;&#25163;&#35352;&#37636;&#65292;&#25226;&#26053;&#34892;&#30340;&#25972;&#39636;&#27683;&#27675;&#37117;&#20445;&#23384;&#19979;&#20358;&#12290;</p>
+        <h2>Day 2 | &#25104;&#37117;&#22478;&#24066;&#28459;&#36938;</h2>
+        <p>&#36889;&#19968;&#22825;&#30340;&#29031;&#29255;&#24456;&#26377;&#25104;&#37117;&#24863;&#65292;&#26377;&#22478;&#24066;&#34903;&#26223;&#12289;&#21476;&#33394;&#21476;&#39321;&#30340;&#24314;&#31689;&#65292;&#20063;&#26377;&#36319;&#32769;&#26379;&#21451;&#19968;&#36215;&#24930;&#24930;&#36208;&#30340;&#31680;&#22863;&#12290;</p>
       </div>
       <div class="masonry">
-          <figure class="photo-card" data-src="images/P_20250529_090520.jpg" data-caption="2025/05/29 09:05:20">
-            <img loading="lazy" src="images/P_20250529_090520.jpg" alt="2025/05/29 09:05:20" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_090520.jpg" data-preview="images/P_20250529_090520.jpg" data-caption="2025/05/29 09:05:20">
+            <img loading="lazy" src="images/P_20250529_090520.jpg" alt="2025/05/29 09:05:20" width="960" height="1280">
             <figcaption>2025/05/29 09:05:20</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_090806.jpg" data-caption="2025/05/29 09:08:06">
-            <img loading="lazy" src="images/P_20250529_090806.jpg" alt="2025/05/29 09:08:06" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_090806.jpg" data-preview="images/P_20250529_090806.jpg" data-caption="2025/05/29 09:08:06">
+            <img loading="lazy" src="images/P_20250529_090806.jpg" alt="2025/05/29 09:08:06" width="960" height="1280">
             <figcaption>2025/05/29 09:08:06</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_105204.jpg" data-caption="2025/05/29 10:52:04">
-            <img loading="lazy" src="images/P_20250529_105204.jpg" alt="2025/05/29 10:52:04" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_105204.jpg" data-preview="images/P_20250529_105204.jpg" data-caption="2025/05/29 10:52:04">
+            <img loading="lazy" src="images/P_20250529_105204.jpg" alt="2025/05/29 10:52:04" width="960" height="1280">
             <figcaption>2025/05/29 10:52:04</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_105212.jpg" data-caption="2025/05/29 10:52:12">
-            <img loading="lazy" src="images/P_20250529_105212.jpg" alt="2025/05/29 10:52:12" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_105212.jpg" data-preview="images/P_20250529_105212.jpg" data-caption="2025/05/29 10:52:12">
+            <img loading="lazy" src="images/P_20250529_105212.jpg" alt="2025/05/29 10:52:12" width="960" height="1280">
             <figcaption>2025/05/29 10:52:12</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_105303.jpg" data-caption="2025/05/29 10:53:03">
-            <img loading="lazy" src="images/P_20250529_105303.jpg" alt="2025/05/29 10:53:03" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_105303.jpg" data-preview="images/P_20250529_105303.jpg" data-caption="2025/05/29 10:53:03">
+            <img loading="lazy" src="images/P_20250529_105303.jpg" alt="2025/05/29 10:53:03" width="1280" height="960">
             <figcaption>2025/05/29 10:53:03</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_105324.jpg" data-caption="2025/05/29 10:53:24">
-            <img loading="lazy" src="images/P_20250529_105324.jpg" alt="2025/05/29 10:53:24" width="640" height="360">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_105324.jpg" data-preview="images/P_20250529_105324.jpg" data-caption="2025/05/29 10:53:24">
+            <img loading="lazy" src="images/P_20250529_105324.jpg" alt="2025/05/29 10:53:24" width="1280" height="720">
             <figcaption>2025/05/29 10:53:24</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_105337.jpg" data-caption="2025/05/29 10:53:37">
-            <img loading="lazy" src="images/P_20250529_105337.jpg" alt="2025/05/29 10:53:37" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_105337.jpg" data-preview="images/P_20250529_105337.jpg" data-caption="2025/05/29 10:53:37">
+            <img loading="lazy" src="images/P_20250529_105337.jpg" alt="2025/05/29 10:53:37" width="720" height="1280">
             <figcaption>2025/05/29 10:53:37</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_110348.jpg" data-caption="2025/05/29 11:03:48">
-            <img loading="lazy" src="images/P_20250529_110348.jpg" alt="2025/05/29 11:03:48" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_110348.jpg" data-preview="images/P_20250529_110348.jpg" data-caption="2025/05/29 11:03:48">
+            <img loading="lazy" src="images/P_20250529_110348.jpg" alt="2025/05/29 11:03:48" width="960" height="1280">
             <figcaption>2025/05/29 11:03:48</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_110855.jpg" data-caption="2025/05/29 11:08:55">
-            <img loading="lazy" src="images/P_20250529_110855.jpg" alt="2025/05/29 11:08:55" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_110855.jpg" data-preview="images/P_20250529_110855.jpg" data-caption="2025/05/29 11:08:55">
+            <img loading="lazy" src="images/P_20250529_110855.jpg" alt="2025/05/29 11:08:55" width="1280" height="960">
             <figcaption>2025/05/29 11:08:55</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_110857.jpg" data-caption="2025/05/29 11:08:57">
-            <img loading="lazy" src="images/P_20250529_110857.jpg" alt="2025/05/29 11:08:57" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_110857.jpg" data-preview="images/P_20250529_110857.jpg" data-caption="2025/05/29 11:08:57">
+            <img loading="lazy" src="images/P_20250529_110857.jpg" alt="2025/05/29 11:08:57" width="1280" height="960">
             <figcaption>2025/05/29 11:08:57</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_110859.jpg" data-caption="2025/05/29 11:08:59">
-            <img loading="lazy" src="images/P_20250529_110859.jpg" alt="2025/05/29 11:08:59" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_110859.jpg" data-preview="images/P_20250529_110859.jpg" data-caption="2025/05/29 11:08:59">
+            <img loading="lazy" src="images/P_20250529_110859.jpg" alt="2025/05/29 11:08:59" width="1280" height="960">
             <figcaption>2025/05/29 11:08:59</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_110901.jpg" data-caption="2025/05/29 11:09:01">
-            <img loading="lazy" src="images/P_20250529_110901.jpg" alt="2025/05/29 11:09:01" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_110901.jpg" data-preview="images/P_20250529_110901.jpg" data-caption="2025/05/29 11:09:01">
+            <img loading="lazy" src="images/P_20250529_110901.jpg" alt="2025/05/29 11:09:01" width="1280" height="960">
             <figcaption>2025/05/29 11:09:01</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_113432.jpg" data-caption="2025/05/29 11:34:32">
-            <img loading="lazy" src="images/P_20250529_113432.jpg" alt="2025/05/29 11:34:32" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_113432.jpg" data-preview="images/P_20250529_113432.jpg" data-caption="2025/05/29 11:34:32">
+            <img loading="lazy" src="images/P_20250529_113432.jpg" alt="2025/05/29 11:34:32" width="1280" height="960">
             <figcaption>2025/05/29 11:34:32</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_113436.jpg" data-caption="2025/05/29 11:34:36">
-            <img loading="lazy" src="images/P_20250529_113436.jpg" alt="2025/05/29 11:34:36" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_113436.jpg" data-preview="images/P_20250529_113436.jpg" data-caption="2025/05/29 11:34:36">
+            <img loading="lazy" src="images/P_20250529_113436.jpg" alt="2025/05/29 11:34:36" width="960" height="1280">
             <figcaption>2025/05/29 11:34:36</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_114627.jpg" data-caption="2025/05/29 11:46:27">
-            <img loading="lazy" src="images/P_20250529_114627.jpg" alt="2025/05/29 11:46:27" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_114627.jpg" data-preview="images/P_20250529_114627.jpg" data-caption="2025/05/29 11:46:27">
+            <img loading="lazy" src="images/P_20250529_114627.jpg" alt="2025/05/29 11:46:27" width="960" height="1280">
             <figcaption>2025/05/29 11:46:27</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_121413.jpg" data-caption="2025/05/29 12:14:13">
-            <img loading="lazy" src="images/P_20250529_121413.jpg" alt="2025/05/29 12:14:13" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_121413.jpg" data-preview="images/P_20250529_121413.jpg" data-caption="2025/05/29 12:14:13">
+            <img loading="lazy" src="images/P_20250529_121413.jpg" alt="2025/05/29 12:14:13" width="1280" height="960">
             <figcaption>2025/05/29 12:14:13</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_121414.jpg" data-caption="2025/05/29 12:14:14">
-            <img loading="lazy" src="images/P_20250529_121414.jpg" alt="2025/05/29 12:14:14" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_121414.jpg" data-preview="images/P_20250529_121414.jpg" data-caption="2025/05/29 12:14:14">
+            <img loading="lazy" src="images/P_20250529_121414.jpg" alt="2025/05/29 12:14:14" width="1280" height="960">
             <figcaption>2025/05/29 12:14:14</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_124502.jpg" data-caption="2025/05/29 12:45:02">
-            <img loading="lazy" src="images/P_20250529_124502.jpg" alt="2025/05/29 12:45:02" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_124502.jpg" data-preview="images/P_20250529_124502.jpg" data-caption="2025/05/29 12:45:02">
+            <img loading="lazy" src="images/P_20250529_124502.jpg" alt="2025/05/29 12:45:02" width="1280" height="960">
             <figcaption>2025/05/29 12:45:02</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_130317.jpg" data-caption="2025/05/29 13:03:17">
-            <img loading="lazy" src="images/P_20250529_130317.jpg" alt="2025/05/29 13:03:17" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_130317.jpg" data-preview="images/P_20250529_130317.jpg" data-caption="2025/05/29 13:03:17">
+            <img loading="lazy" src="images/P_20250529_130317.jpg" alt="2025/05/29 13:03:17" width="960" height="1280">
             <figcaption>2025/05/29 13:03:17</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_130319.jpg" data-caption="2025/05/29 13:03:19">
-            <img loading="lazy" src="images/P_20250529_130319.jpg" alt="2025/05/29 13:03:19" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_130319.jpg" data-preview="images/P_20250529_130319.jpg" data-caption="2025/05/29 13:03:19">
+            <img loading="lazy" src="images/P_20250529_130319.jpg" alt="2025/05/29 13:03:19" width="960" height="1280">
             <figcaption>2025/05/29 13:03:19</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_134800.jpg" data-caption="2025/05/29 13:48:00">
-            <img loading="lazy" src="images/P_20250529_134800.jpg" alt="2025/05/29 13:48:00" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_134800.jpg" data-preview="images/P_20250529_134800.jpg" data-caption="2025/05/29 13:48:00">
+            <img loading="lazy" src="images/P_20250529_134800.jpg" alt="2025/05/29 13:48:00" width="960" height="1280">
             <figcaption>2025/05/29 13:48:00</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_134832.jpg" data-caption="2025/05/29 13:48:32">
-            <img loading="lazy" src="images/P_20250529_134832.jpg" alt="2025/05/29 13:48:32" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_134832.jpg" data-preview="images/P_20250529_134832.jpg" data-caption="2025/05/29 13:48:32">
+            <img loading="lazy" src="images/P_20250529_134832.jpg" alt="2025/05/29 13:48:32" width="960" height="1280">
             <figcaption>2025/05/29 13:48:32</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_134835.jpg" data-caption="2025/05/29 13:48:35">
-            <img loading="lazy" src="images/P_20250529_134835.jpg" alt="2025/05/29 13:48:35" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_134835.jpg" data-preview="images/P_20250529_134835.jpg" data-caption="2025/05/29 13:48:35">
+            <img loading="lazy" src="images/P_20250529_134835.jpg" alt="2025/05/29 13:48:35" width="960" height="1280">
             <figcaption>2025/05/29 13:48:35</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_134933.jpg" data-caption="2025/05/29 13:49:33">
-            <img loading="lazy" src="images/P_20250529_134933.jpg" alt="2025/05/29 13:49:33" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_134933.jpg" data-preview="images/P_20250529_134933.jpg" data-caption="2025/05/29 13:49:33">
+            <img loading="lazy" src="images/P_20250529_134933.jpg" alt="2025/05/29 13:49:33" width="960" height="1280">
             <figcaption>2025/05/29 13:49:33</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_135043.jpg" data-caption="2025/05/29 13:50:43">
-            <img loading="lazy" src="images/P_20250529_135043.jpg" alt="2025/05/29 13:50:43" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_135043.jpg" data-preview="images/P_20250529_135043.jpg" data-caption="2025/05/29 13:50:43">
+            <img loading="lazy" src="images/P_20250529_135043.jpg" alt="2025/05/29 13:50:43" width="1280" height="960">
             <figcaption>2025/05/29 13:50:43</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_135129.jpg" data-caption="2025/05/29 13:51:29">
-            <img loading="lazy" src="images/P_20250529_135129.jpg" alt="2025/05/29 13:51:29" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_135129.jpg" data-preview="images/P_20250529_135129.jpg" data-caption="2025/05/29 13:51:29">
+            <img loading="lazy" src="images/P_20250529_135129.jpg" alt="2025/05/29 13:51:29" width="960" height="1280">
             <figcaption>2025/05/29 13:51:29</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_141808.jpg" data-caption="2025/05/29 14:18:08">
-            <img loading="lazy" src="images/P_20250529_141808.jpg" alt="2025/05/29 14:18:08" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_141808.jpg" data-preview="images/P_20250529_141808.jpg" data-caption="2025/05/29 14:18:08">
+            <img loading="lazy" src="images/P_20250529_141808.jpg" alt="2025/05/29 14:18:08" width="960" height="1280">
             <figcaption>2025/05/29 14:18:08</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_142952.jpg" data-caption="2025/05/29 14:29:52">
-            <img loading="lazy" src="images/P_20250529_142952.jpg" alt="2025/05/29 14:29:52" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_142952.jpg" data-preview="images/P_20250529_142952.jpg" data-caption="2025/05/29 14:29:52">
+            <img loading="lazy" src="images/P_20250529_142952.jpg" alt="2025/05/29 14:29:52" width="1280" height="960">
             <figcaption>2025/05/29 14:29:52</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_160125.jpg" data-caption="2025/05/29 16:01:25">
-            <img loading="lazy" src="images/P_20250529_160125.jpg" alt="2025/05/29 16:01:25" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_160125.jpg" data-preview="images/P_20250529_160125.jpg" data-caption="2025/05/29 16:01:25">
+            <img loading="lazy" src="images/P_20250529_160125.jpg" alt="2025/05/29 16:01:25" width="1280" height="960">
             <figcaption>2025/05/29 16:01:25</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_160131.jpg" data-caption="2025/05/29 16:01:31">
-            <img loading="lazy" src="images/P_20250529_160131.jpg" alt="2025/05/29 16:01:31" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_160131.jpg" data-preview="images/P_20250529_160131.jpg" data-caption="2025/05/29 16:01:31">
+            <img loading="lazy" src="images/P_20250529_160131.jpg" alt="2025/05/29 16:01:31" width="1280" height="960">
             <figcaption>2025/05/29 16:01:31</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_160132.jpg" data-caption="2025/05/29 16:01:32">
-            <img loading="lazy" src="images/P_20250529_160132.jpg" alt="2025/05/29 16:01:32" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_160132.jpg" data-preview="images/P_20250529_160132.jpg" data-caption="2025/05/29 16:01:32">
+            <img loading="lazy" src="images/P_20250529_160132.jpg" alt="2025/05/29 16:01:32" width="1280" height="960">
             <figcaption>2025/05/29 16:01:32</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_160151.jpg" data-caption="2025/05/29 16:01:51">
-            <img loading="lazy" src="images/P_20250529_160151.jpg" alt="2025/05/29 16:01:51" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_160151.jpg" data-preview="images/P_20250529_160151.jpg" data-caption="2025/05/29 16:01:51">
+            <img loading="lazy" src="images/P_20250529_160151.jpg" alt="2025/05/29 16:01:51" width="720" height="1280">
             <figcaption>2025/05/29 16:01:51</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_160203.jpg" data-caption="2025/05/29 16:02:03">
-            <img loading="lazy" src="images/P_20250529_160203.jpg" alt="2025/05/29 16:02:03" width="640" height="360">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_160203.jpg" data-preview="images/P_20250529_160203.jpg" data-caption="2025/05/29 16:02:03">
+            <img loading="lazy" src="images/P_20250529_160203.jpg" alt="2025/05/29 16:02:03" width="1280" height="720">
             <figcaption>2025/05/29 16:02:03</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_160303.jpg" data-caption="2025/05/29 16:03:03">
-            <img loading="lazy" src="images/P_20250529_160303.jpg" alt="2025/05/29 16:03:03" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_160303.jpg" data-preview="images/P_20250529_160303.jpg" data-caption="2025/05/29 16:03:03">
+            <img loading="lazy" src="images/P_20250529_160303.jpg" alt="2025/05/29 16:03:03" width="1280" height="960">
             <figcaption>2025/05/29 16:03:03</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_160312.jpg" data-caption="2025/05/29 16:03:12">
-            <img loading="lazy" src="images/P_20250529_160312.jpg" alt="2025/05/29 16:03:12" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_160312.jpg" data-preview="images/P_20250529_160312.jpg" data-caption="2025/05/29 16:03:12">
+            <img loading="lazy" src="images/P_20250529_160312.jpg" alt="2025/05/29 16:03:12" width="1280" height="960">
             <figcaption>2025/05/29 16:03:12</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_160321.jpg" data-caption="2025/05/29 16:03:21">
-            <img loading="lazy" src="images/P_20250529_160321.jpg" alt="2025/05/29 16:03:21" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_160321.jpg" data-preview="images/P_20250529_160321.jpg" data-caption="2025/05/29 16:03:21">
+            <img loading="lazy" src="images/P_20250529_160321.jpg" alt="2025/05/29 16:03:21" width="1280" height="960">
             <figcaption>2025/05/29 16:03:21</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_160325.jpg" data-caption="2025/05/29 16:03:25">
-            <img loading="lazy" src="images/P_20250529_160325.jpg" alt="2025/05/29 16:03:25" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_160325.jpg" data-preview="images/P_20250529_160325.jpg" data-caption="2025/05/29 16:03:25">
+            <img loading="lazy" src="images/P_20250529_160325.jpg" alt="2025/05/29 16:03:25" width="1280" height="960">
             <figcaption>2025/05/29 16:03:25</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_181859.jpg" data-caption="2025/05/29 18:18:59">
-            <img loading="lazy" src="images/P_20250529_181859.jpg" alt="2025/05/29 18:18:59" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_181859.jpg" data-preview="images/P_20250529_181859.jpg" data-caption="2025/05/29 18:18:59">
+            <img loading="lazy" src="images/P_20250529_181859.jpg" alt="2025/05/29 18:18:59" width="960" height="1280">
             <figcaption>2025/05/29 18:18:59</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_181902.jpg" data-caption="2025/05/29 18:19:02">
-            <img loading="lazy" src="images/P_20250529_181902.jpg" alt="2025/05/29 18:19:02" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_181902.jpg" data-preview="images/P_20250529_181902.jpg" data-caption="2025/05/29 18:19:02">
+            <img loading="lazy" src="images/P_20250529_181902.jpg" alt="2025/05/29 18:19:02" width="960" height="1280">
             <figcaption>2025/05/29 18:19:02</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_181906.jpg" data-caption="2025/05/29 18:19:06">
-            <img loading="lazy" src="images/P_20250529_181906.jpg" alt="2025/05/29 18:19:06" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_181906.jpg" data-preview="images/P_20250529_181906.jpg" data-caption="2025/05/29 18:19:06">
+            <img loading="lazy" src="images/P_20250529_181906.jpg" alt="2025/05/29 18:19:06" width="960" height="1280">
             <figcaption>2025/05/29 18:19:06</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_182049.jpg" data-caption="2025/05/29 18:20:49">
-            <img loading="lazy" src="images/P_20250529_182049.jpg" alt="2025/05/29 18:20:49" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_182049.jpg" data-preview="images/P_20250529_182049.jpg" data-caption="2025/05/29 18:20:49">
+            <img loading="lazy" src="images/P_20250529_182049.jpg" alt="2025/05/29 18:20:49" width="960" height="1280">
             <figcaption>2025/05/29 18:20:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_183838.jpg" data-caption="2025/05/29 18:38:38">
-            <img loading="lazy" src="images/P_20250529_183838.jpg" alt="2025/05/29 18:38:38" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_183838.jpg" data-preview="images/P_20250529_183838.jpg" data-caption="2025/05/29 18:38:38">
+            <img loading="lazy" src="images/P_20250529_183838.jpg" alt="2025/05/29 18:38:38" width="1280" height="960">
             <figcaption>2025/05/29 18:38:38</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_193601.jpg" data-caption="2025/05/29 19:36:01">
-            <img loading="lazy" src="images/P_20250529_193601.jpg" alt="2025/05/29 19:36:01" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_193601.jpg" data-preview="images/P_20250529_193601.jpg" data-caption="2025/05/29 19:36:01">
+            <img loading="lazy" src="images/P_20250529_193601.jpg" alt="2025/05/29 19:36:01" width="960" height="1280">
             <figcaption>2025/05/29 19:36:01</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_193609.jpg" data-caption="2025/05/29 19:36:09">
-            <img loading="lazy" src="images/P_20250529_193609.jpg" alt="2025/05/29 19:36:09" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_193609.jpg" data-preview="images/P_20250529_193609.jpg" data-caption="2025/05/29 19:36:09">
+            <img loading="lazy" src="images/P_20250529_193609.jpg" alt="2025/05/29 19:36:09" width="1280" height="960">
             <figcaption>2025/05/29 19:36:09</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_221107.jpg" data-caption="2025/05/29 22:11:07">
-            <img loading="lazy" src="images/P_20250529_221107.jpg" alt="2025/05/29 22:11:07" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_221107.jpg" data-preview="images/P_20250529_221107.jpg" data-caption="2025/05/29 22:11:07">
+            <img loading="lazy" src="images/P_20250529_221107.jpg" alt="2025/05/29 22:11:07" width="720" height="1280">
             <figcaption>2025/05/29 22:11:07</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_230519.jpg" data-caption="2025/05/29 23:05:19">
-            <img loading="lazy" src="images/P_20250529_230519.jpg" alt="2025/05/29 23:05:19" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_230519.jpg" data-preview="images/P_20250529_230519.jpg" data-caption="2025/05/29 23:05:19">
+            <img loading="lazy" src="images/P_20250529_230519.jpg" alt="2025/05/29 23:05:19" width="1280" height="960">
             <figcaption>2025/05/29 23:05:19</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_232058.jpg" data-caption="2025/05/29 23:20:58">
-            <img loading="lazy" src="images/P_20250529_232058.jpg" alt="2025/05/29 23:20:58" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_232058.jpg" data-preview="images/P_20250529_232058.jpg" data-caption="2025/05/29 23:20:58">
+            <img loading="lazy" src="images/P_20250529_232058.jpg" alt="2025/05/29 23:20:58" width="960" height="1280">
             <figcaption>2025/05/29 23:20:58</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250529_235622.jpg" data-caption="2025/05/29 23:56:22">
-            <img loading="lazy" src="images/P_20250529_235622.jpg" alt="2025/05/29 23:56:22" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250529_235622.jpg" data-preview="images/P_20250529_235622.jpg" data-caption="2025/05/29 23:56:22">
+            <img loading="lazy" src="images/P_20250529_235622.jpg" alt="2025/05/29 23:56:22" width="960" height="1280">
             <figcaption>2025/05/29 23:56:22</figcaption>
           </figure>
       </div>
     </section>
-    <section class="day-section">
+    <section class="section day-section">
       <div class="day-header">
         <p class="eyebrow">&#26053;&#34892;&#26085;&#35352;</p>
-        <h2>Day 3 | &#23665;&#27700;&#26053;&#31243;&#30340;&#31934;&#33775;&#19968;&#22825;</h2>
-        <p>&#36889;&#19968;&#22825;&#30340;&#29031;&#29255;&#26368;&#22810;&#20803;&#65292;&#24456;&#36969;&#21512;&#20570;&#25104;&#26053;&#34892;&#26085;&#35352;&#30340;&#20013;&#27573;&#65292;&#26377;&#19968;&#31278;&#19968;&#36335;&#36208;&#19968;&#36335;&#24863;&#22067;&#30340;&#24863;&#35258;&#12290;</p>
+        <h2>Day 3 | &#36208;&#36914;&#20061;&#23528;&#28317;&#30340;&#23665;&#27700;&#35041;</h2>
+        <p>&#36889;&#26159;&#39080;&#26223;&#29305;&#21029;&#38598;&#20013;&#30340;&#19968;&#22825;&#65292;&#27700;&#33394;&#12289;&#23665;&#31283;&#12289;&#26408;&#26855;&#36947;&#21644;&#38642;&#23652;&#25226;&#25972;&#20491;&#30059;&#38754;&#37117;&#25776;&#24471;&#24456;&#20687;&#26126;&#20449;&#29255;&#12290;</p>
       </div>
       <div class="masonry">
-          <figure class="photo-card" data-src="images/P_20250530_000157.jpg" data-caption="2025/05/30 00:01:57">
-            <img loading="lazy" src="images/P_20250530_000157.jpg" alt="2025/05/30 00:01:57" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_000157.jpg" data-preview="images/P_20250530_000157.jpg" data-caption="2025/05/30 00:01:57">
+            <img loading="lazy" src="images/P_20250530_000157.jpg" alt="2025/05/30 00:01:57" width="720" height="1280">
             <figcaption>2025/05/30 00:01:57</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_000644.jpg" data-caption="2025/05/30 00:06:44">
-            <img loading="lazy" src="images/P_20250530_000644.jpg" alt="2025/05/30 00:06:44" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_000644.jpg" data-preview="images/P_20250530_000644.jpg" data-caption="2025/05/30 00:06:44">
+            <img loading="lazy" src="images/P_20250530_000644.jpg" alt="2025/05/30 00:06:44" width="720" height="1280">
             <figcaption>2025/05/30 00:06:44</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_000747.jpg" data-caption="2025/05/30 00:07:47">
-            <img loading="lazy" src="images/P_20250530_000747.jpg" alt="2025/05/30 00:07:47" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_000747.jpg" data-preview="images/P_20250530_000747.jpg" data-caption="2025/05/30 00:07:47">
+            <img loading="lazy" src="images/P_20250530_000747.jpg" alt="2025/05/30 00:07:47" width="720" height="1280">
             <figcaption>2025/05/30 00:07:47</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_084159.jpg" data-caption="2025/05/30 08:41:59">
-            <img loading="lazy" src="images/P_20250530_084159.jpg" alt="2025/05/30 08:41:59" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_084159.jpg" data-preview="images/P_20250530_084159.jpg" data-caption="2025/05/30 08:41:59">
+            <img loading="lazy" src="images/P_20250530_084159.jpg" alt="2025/05/30 08:41:59" width="960" height="1280">
             <figcaption>2025/05/30 08:41:59</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_085117.jpg" data-caption="2025/05/30 08:51:17">
-            <img loading="lazy" src="images/P_20250530_085117.jpg" alt="2025/05/30 08:51:17" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_085117.jpg" data-preview="images/P_20250530_085117.jpg" data-caption="2025/05/30 08:51:17">
+            <img loading="lazy" src="images/P_20250530_085117.jpg" alt="2025/05/30 08:51:17" width="1280" height="960">
             <figcaption>2025/05/30 08:51:17</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_085225.jpg" data-caption="2025/05/30 08:52:25">
-            <img loading="lazy" src="images/P_20250530_085225.jpg" alt="2025/05/30 08:52:25" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_085225.jpg" data-preview="images/P_20250530_085225.jpg" data-caption="2025/05/30 08:52:25">
+            <img loading="lazy" src="images/P_20250530_085225.jpg" alt="2025/05/30 08:52:25" width="960" height="1280">
             <figcaption>2025/05/30 08:52:25</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_085247.jpg" data-caption="2025/05/30 08:52:47">
-            <img loading="lazy" src="images/P_20250530_085247.jpg" alt="2025/05/30 08:52:47" width="640" height="360">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_085247.jpg" data-preview="images/P_20250530_085247.jpg" data-caption="2025/05/30 08:52:47">
+            <img loading="lazy" src="images/P_20250530_085247.jpg" alt="2025/05/30 08:52:47" width="1280" height="720">
             <figcaption>2025/05/30 08:52:47</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_085301.jpg" data-caption="2025/05/30 08:53:01">
-            <img loading="lazy" src="images/P_20250530_085301.jpg" alt="2025/05/30 08:53:01" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_085301.jpg" data-preview="images/P_20250530_085301.jpg" data-caption="2025/05/30 08:53:01">
+            <img loading="lazy" src="images/P_20250530_085301.jpg" alt="2025/05/30 08:53:01" width="720" height="1280">
             <figcaption>2025/05/30 08:53:01</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_085303.jpg" data-caption="2025/05/30 08:53:03">
-            <img loading="lazy" src="images/P_20250530_085303.jpg" alt="2025/05/30 08:53:03" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_085303.jpg" data-preview="images/P_20250530_085303.jpg" data-caption="2025/05/30 08:53:03">
+            <img loading="lazy" src="images/P_20250530_085303.jpg" alt="2025/05/30 08:53:03" width="720" height="1280">
             <figcaption>2025/05/30 08:53:03</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_090257.jpg" data-caption="2025/05/30 09:02:57">
-            <img loading="lazy" src="images/P_20250530_090257.jpg" alt="2025/05/30 09:02:57" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_090257.jpg" data-preview="images/P_20250530_090257.jpg" data-caption="2025/05/30 09:02:57">
+            <img loading="lazy" src="images/P_20250530_090257.jpg" alt="2025/05/30 09:02:57" width="720" height="1280">
             <figcaption>2025/05/30 09:02:57</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_090549.jpg" data-caption="2025/05/30 09:05:49">
-            <img loading="lazy" src="images/P_20250530_090549.jpg" alt="2025/05/30 09:05:49" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_090549.jpg" data-preview="images/P_20250530_090549.jpg" data-caption="2025/05/30 09:05:49">
+            <img loading="lazy" src="images/P_20250530_090549.jpg" alt="2025/05/30 09:05:49" width="960" height="1280">
             <figcaption>2025/05/30 09:05:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_092344.jpg" data-caption="2025/05/30 09:23:44">
-            <img loading="lazy" src="images/P_20250530_092344.jpg" alt="2025/05/30 09:23:44" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_092344.jpg" data-preview="images/P_20250530_092344.jpg" data-caption="2025/05/30 09:23:44">
+            <img loading="lazy" src="images/P_20250530_092344.jpg" alt="2025/05/30 09:23:44" width="1280" height="960">
             <figcaption>2025/05/30 09:23:44</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_100401.jpg" data-caption="2025/05/30 10:04:01">
-            <img loading="lazy" src="images/P_20250530_100401.jpg" alt="2025/05/30 10:04:01" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_100401.jpg" data-preview="images/P_20250530_100401.jpg" data-caption="2025/05/30 10:04:01">
+            <img loading="lazy" src="images/P_20250530_100401.jpg" alt="2025/05/30 10:04:01" width="960" height="1280">
             <figcaption>2025/05/30 10:04:01</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_100405.jpg" data-caption="2025/05/30 10:04:05">
-            <img loading="lazy" src="images/P_20250530_100405.jpg" alt="2025/05/30 10:04:05" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_100405.jpg" data-preview="images/P_20250530_100405.jpg" data-caption="2025/05/30 10:04:05">
+            <img loading="lazy" src="images/P_20250530_100405.jpg" alt="2025/05/30 10:04:05" width="960" height="1280">
             <figcaption>2025/05/30 10:04:05</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_100436.jpg" data-caption="2025/05/30 10:04:36">
-            <img loading="lazy" src="images/P_20250530_100436.jpg" alt="2025/05/30 10:04:36" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_100436.jpg" data-preview="images/P_20250530_100436.jpg" data-caption="2025/05/30 10:04:36">
+            <img loading="lazy" src="images/P_20250530_100436.jpg" alt="2025/05/30 10:04:36" width="720" height="1280">
             <figcaption>2025/05/30 10:04:36</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_100449.jpg" data-caption="2025/05/30 10:04:49">
-            <img loading="lazy" src="images/P_20250530_100449.jpg" alt="2025/05/30 10:04:49" width="640" height="360">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_100449.jpg" data-preview="images/P_20250530_100449.jpg" data-caption="2025/05/30 10:04:49">
+            <img loading="lazy" src="images/P_20250530_100449.jpg" alt="2025/05/30 10:04:49" width="1280" height="720">
             <figcaption>2025/05/30 10:04:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_100510.jpg" data-caption="2025/05/30 10:05:10">
-            <img loading="lazy" src="images/P_20250530_100510.jpg" alt="2025/05/30 10:05:10" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_100510.jpg" data-preview="images/P_20250530_100510.jpg" data-caption="2025/05/30 10:05:10">
+            <img loading="lazy" src="images/P_20250530_100510.jpg" alt="2025/05/30 10:05:10" width="960" height="1280">
             <figcaption>2025/05/30 10:05:10</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_123018.jpg" data-caption="2025/05/30 12:30:18">
-            <img loading="lazy" src="images/P_20250530_123018.jpg" alt="2025/05/30 12:30:18" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_123018.jpg" data-preview="images/P_20250530_123018.jpg" data-caption="2025/05/30 12:30:18">
+            <img loading="lazy" src="images/P_20250530_123018.jpg" alt="2025/05/30 12:30:18" width="1280" height="960">
             <figcaption>2025/05/30 12:30:18</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_123022.jpg" data-caption="2025/05/30 12:30:22">
-            <img loading="lazy" src="images/P_20250530_123022.jpg" alt="2025/05/30 12:30:22" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_123022.jpg" data-preview="images/P_20250530_123022.jpg" data-caption="2025/05/30 12:30:22">
+            <img loading="lazy" src="images/P_20250530_123022.jpg" alt="2025/05/30 12:30:22" width="1280" height="960">
             <figcaption>2025/05/30 12:30:22</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_130312.jpg" data-caption="2025/05/30 13:03:12">
-            <img loading="lazy" src="images/P_20250530_130312.jpg" alt="2025/05/30 13:03:12" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_130312.jpg" data-preview="images/P_20250530_130312.jpg" data-caption="2025/05/30 13:03:12">
+            <img loading="lazy" src="images/P_20250530_130312.jpg" alt="2025/05/30 13:03:12" width="960" height="1280">
             <figcaption>2025/05/30 13:03:12</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_130329.jpg" data-caption="2025/05/30 13:03:29">
-            <img loading="lazy" src="images/P_20250530_130329.jpg" alt="2025/05/30 13:03:29" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_130329.jpg" data-preview="images/P_20250530_130329.jpg" data-caption="2025/05/30 13:03:29">
+            <img loading="lazy" src="images/P_20250530_130329.jpg" alt="2025/05/30 13:03:29" width="1280" height="960">
             <figcaption>2025/05/30 13:03:29</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_131638.jpg" data-caption="2025/05/30 13:16:38">
-            <img loading="lazy" src="images/P_20250530_131638.jpg" alt="2025/05/30 13:16:38" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_131638.jpg" data-preview="images/P_20250530_131638.jpg" data-caption="2025/05/30 13:16:38">
+            <img loading="lazy" src="images/P_20250530_131638.jpg" alt="2025/05/30 13:16:38" width="1280" height="960">
             <figcaption>2025/05/30 13:16:38</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_131651.jpg" data-caption="2025/05/30 13:16:51">
-            <img loading="lazy" src="images/P_20250530_131651.jpg" alt="2025/05/30 13:16:51" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_131651.jpg" data-preview="images/P_20250530_131651.jpg" data-caption="2025/05/30 13:16:51">
+            <img loading="lazy" src="images/P_20250530_131651.jpg" alt="2025/05/30 13:16:51" width="1280" height="960">
             <figcaption>2025/05/30 13:16:51</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_131739.jpg" data-caption="2025/05/30 13:17:39">
-            <img loading="lazy" src="images/P_20250530_131739.jpg" alt="2025/05/30 13:17:39" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_131739.jpg" data-preview="images/P_20250530_131739.jpg" data-caption="2025/05/30 13:17:39">
+            <img loading="lazy" src="images/P_20250530_131739.jpg" alt="2025/05/30 13:17:39" width="960" height="1280">
             <figcaption>2025/05/30 13:17:39</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_131745.jpg" data-caption="2025/05/30 13:17:45">
-            <img loading="lazy" src="images/P_20250530_131745.jpg" alt="2025/05/30 13:17:45" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_131745.jpg" data-preview="images/P_20250530_131745.jpg" data-caption="2025/05/30 13:17:45">
+            <img loading="lazy" src="images/P_20250530_131745.jpg" alt="2025/05/30 13:17:45" width="1280" height="960">
             <figcaption>2025/05/30 13:17:45</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_132427.jpg" data-caption="2025/05/30 13:24:27">
-            <img loading="lazy" src="images/P_20250530_132427.jpg" alt="2025/05/30 13:24:27" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_132427.jpg" data-preview="images/P_20250530_132427.jpg" data-caption="2025/05/30 13:24:27">
+            <img loading="lazy" src="images/P_20250530_132427.jpg" alt="2025/05/30 13:24:27" width="960" height="1280">
             <figcaption>2025/05/30 13:24:27</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_132559.jpg" data-caption="2025/05/30 13:25:59">
-            <img loading="lazy" src="images/P_20250530_132559.jpg" alt="2025/05/30 13:25:59" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_132559.jpg" data-preview="images/P_20250530_132559.jpg" data-caption="2025/05/30 13:25:59">
+            <img loading="lazy" src="images/P_20250530_132559.jpg" alt="2025/05/30 13:25:59" width="960" height="1280">
             <figcaption>2025/05/30 13:25:59</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_132603.jpg" data-caption="2025/05/30 13:26:03">
-            <img loading="lazy" src="images/P_20250530_132603.jpg" alt="2025/05/30 13:26:03" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_132603.jpg" data-preview="images/P_20250530_132603.jpg" data-caption="2025/05/30 13:26:03">
+            <img loading="lazy" src="images/P_20250530_132603.jpg" alt="2025/05/30 13:26:03" width="960" height="1280">
             <figcaption>2025/05/30 13:26:03</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_133829.jpg" data-caption="2025/05/30 13:38:29">
-            <img loading="lazy" src="images/P_20250530_133829.jpg" alt="2025/05/30 13:38:29" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_133829.jpg" data-preview="images/P_20250530_133829.jpg" data-caption="2025/05/30 13:38:29">
+            <img loading="lazy" src="images/P_20250530_133829.jpg" alt="2025/05/30 13:38:29" width="960" height="1280">
             <figcaption>2025/05/30 13:38:29</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_133841.jpg" data-caption="2025/05/30 13:38:41">
-            <img loading="lazy" src="images/P_20250530_133841.jpg" alt="2025/05/30 13:38:41" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_133841.jpg" data-preview="images/P_20250530_133841.jpg" data-caption="2025/05/30 13:38:41">
+            <img loading="lazy" src="images/P_20250530_133841.jpg" alt="2025/05/30 13:38:41" width="1280" height="960">
             <figcaption>2025/05/30 13:38:41</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_133851.jpg" data-caption="2025/05/30 13:38:51">
-            <img loading="lazy" src="images/P_20250530_133851.jpg" alt="2025/05/30 13:38:51" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_133851.jpg" data-preview="images/P_20250530_133851.jpg" data-caption="2025/05/30 13:38:51">
+            <img loading="lazy" src="images/P_20250530_133851.jpg" alt="2025/05/30 13:38:51" width="1280" height="960">
             <figcaption>2025/05/30 13:38:51</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_133911.jpg" data-caption="2025/05/30 13:39:11">
-            <img loading="lazy" src="images/P_20250530_133911.jpg" alt="2025/05/30 13:39:11" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_133911.jpg" data-preview="images/P_20250530_133911.jpg" data-caption="2025/05/30 13:39:11">
+            <img loading="lazy" src="images/P_20250530_133911.jpg" alt="2025/05/30 13:39:11" width="1280" height="960">
             <figcaption>2025/05/30 13:39:11</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_133954.jpg" data-caption="2025/05/30 13:39:54">
-            <img loading="lazy" src="images/P_20250530_133954.jpg" alt="2025/05/30 13:39:54" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_133954.jpg" data-preview="images/P_20250530_133954.jpg" data-caption="2025/05/30 13:39:54">
+            <img loading="lazy" src="images/P_20250530_133954.jpg" alt="2025/05/30 13:39:54" width="1280" height="960">
             <figcaption>2025/05/30 13:39:54</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_134041.jpg" data-caption="2025/05/30 13:40:41">
-            <img loading="lazy" src="images/P_20250530_134041.jpg" alt="2025/05/30 13:40:41" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_134041.jpg" data-preview="images/P_20250530_134041.jpg" data-caption="2025/05/30 13:40:41">
+            <img loading="lazy" src="images/P_20250530_134041.jpg" alt="2025/05/30 13:40:41" width="960" height="1280">
             <figcaption>2025/05/30 13:40:41</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_134055.jpg" data-caption="2025/05/30 13:40:55">
-            <img loading="lazy" src="images/P_20250530_134055.jpg" alt="2025/05/30 13:40:55" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_134055.jpg" data-preview="images/P_20250530_134055.jpg" data-caption="2025/05/30 13:40:55">
+            <img loading="lazy" src="images/P_20250530_134055.jpg" alt="2025/05/30 13:40:55" width="1280" height="960">
             <figcaption>2025/05/30 13:40:55</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_134151.jpg" data-caption="2025/05/30 13:41:51">
-            <img loading="lazy" src="images/P_20250530_134151.jpg" alt="2025/05/30 13:41:51" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_134151.jpg" data-preview="images/P_20250530_134151.jpg" data-caption="2025/05/30 13:41:51">
+            <img loading="lazy" src="images/P_20250530_134151.jpg" alt="2025/05/30 13:41:51" width="960" height="1280">
             <figcaption>2025/05/30 13:41:51</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_134202.jpg" data-caption="2025/05/30 13:42:02">
-            <img loading="lazy" src="images/P_20250530_134202.jpg" alt="2025/05/30 13:42:02" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_134202.jpg" data-preview="images/P_20250530_134202.jpg" data-caption="2025/05/30 13:42:02">
+            <img loading="lazy" src="images/P_20250530_134202.jpg" alt="2025/05/30 13:42:02" width="1280" height="960">
             <figcaption>2025/05/30 13:42:02</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_134552.jpg" data-caption="2025/05/30 13:45:52">
-            <img loading="lazy" src="images/P_20250530_134552.jpg" alt="2025/05/30 13:45:52" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_134552.jpg" data-preview="images/P_20250530_134552.jpg" data-caption="2025/05/30 13:45:52">
+            <img loading="lazy" src="images/P_20250530_134552.jpg" alt="2025/05/30 13:45:52" width="720" height="1280">
             <figcaption>2025/05/30 13:45:52</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_140327.jpg" data-caption="2025/05/30 14:03:27">
-            <img loading="lazy" src="images/P_20250530_140327.jpg" alt="2025/05/30 14:03:27" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_140327.jpg" data-preview="images/P_20250530_140327.jpg" data-caption="2025/05/30 14:03:27">
+            <img loading="lazy" src="images/P_20250530_140327.jpg" alt="2025/05/30 14:03:27" width="1280" height="960">
             <figcaption>2025/05/30 14:03:27</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_152705.jpg" data-caption="2025/05/30 15:27:05">
-            <img loading="lazy" src="images/P_20250530_152705.jpg" alt="2025/05/30 15:27:05" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_152705.jpg" data-preview="images/P_20250530_152705.jpg" data-caption="2025/05/30 15:27:05">
+            <img loading="lazy" src="images/P_20250530_152705.jpg" alt="2025/05/30 15:27:05" width="960" height="1280">
             <figcaption>2025/05/30 15:27:05</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_152759.jpg" data-caption="2025/05/30 15:27:59">
-            <img loading="lazy" src="images/P_20250530_152759.jpg" alt="2025/05/30 15:27:59" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_152759.jpg" data-preview="images/P_20250530_152759.jpg" data-caption="2025/05/30 15:27:59">
+            <img loading="lazy" src="images/P_20250530_152759.jpg" alt="2025/05/30 15:27:59" width="1280" height="960">
             <figcaption>2025/05/30 15:27:59</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_173051.jpg" data-caption="2025/05/30 17:30:51">
-            <img loading="lazy" src="images/P_20250530_173051.jpg" alt="2025/05/30 17:30:51" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_173051.jpg" data-preview="images/P_20250530_173051.jpg" data-caption="2025/05/30 17:30:51">
+            <img loading="lazy" src="images/P_20250530_173051.jpg" alt="2025/05/30 17:30:51" width="960" height="1280">
             <figcaption>2025/05/30 17:30:51</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_195319.jpg" data-caption="2025/05/30 19:53:19">
-            <img loading="lazy" src="images/P_20250530_195319.jpg" alt="2025/05/30 19:53:19" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_195319.jpg" data-preview="images/P_20250530_195319.jpg" data-caption="2025/05/30 19:53:19">
+            <img loading="lazy" src="images/P_20250530_195319.jpg" alt="2025/05/30 19:53:19" width="1280" height="960">
             <figcaption>2025/05/30 19:53:19</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_234613.jpg" data-caption="2025/05/30 23:46:13">
-            <img loading="lazy" src="images/P_20250530_234613.jpg" alt="2025/05/30 23:46:13" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_234613.jpg" data-preview="images/P_20250530_234613.jpg" data-caption="2025/05/30 23:46:13">
+            <img loading="lazy" src="images/P_20250530_234613.jpg" alt="2025/05/30 23:46:13" width="1280" height="960">
             <figcaption>2025/05/30 23:46:13</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_234616.jpg" data-caption="2025/05/30 23:46:16">
-            <img loading="lazy" src="images/P_20250530_234616.jpg" alt="2025/05/30 23:46:16" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_234616.jpg" data-preview="images/P_20250530_234616.jpg" data-caption="2025/05/30 23:46:16">
+            <img loading="lazy" src="images/P_20250530_234616.jpg" alt="2025/05/30 23:46:16" width="960" height="1280">
             <figcaption>2025/05/30 23:46:16</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250530_234845.jpg" data-caption="2025/05/30 23:48:45">
-            <img loading="lazy" src="images/P_20250530_234845.jpg" alt="2025/05/30 23:48:45" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250530_234845.jpg" data-preview="images/P_20250530_234845.jpg" data-caption="2025/05/30 23:48:45">
+            <img loading="lazy" src="images/P_20250530_234845.jpg" alt="2025/05/30 23:48:45" width="960" height="1280">
             <figcaption>2025/05/30 23:48:45</figcaption>
           </figure>
       </div>
     </section>
-    <section class="day-section">
+    <section class="section day-section">
       <div class="day-header">
         <p class="eyebrow">&#26053;&#34892;&#26085;&#35352;</p>
-        <h2>Day 4 | &#24478;&#39080;&#26223;&#36208;&#22238;&#22478;&#24066;</h2>
-        <p>&#26053;&#31243;&#36914;&#20837;&#20013;&#27573;&#24460;&#24460;&#26371;&#20986;&#29694;&#26368;&#33298;&#26381;&#30340;&#31680;&#22863;&#65292;&#22823;&#23478;&#24050;&#32147;&#36969;&#25033;&#20102;&#19968;&#36215;&#31227;&#21205;&#12289;&#21507;&#26481;&#35199;&#12289;&#25293;&#29031;&#30340;&#38971;&#29575;&#12290;</p>
+        <h2>Day 4 | &#32769;&#22478;&#33287;&#32769;&#26379;&#21451;&#30340;&#21512;&#29031;&#26085;</h2>
+        <p>&#20013;&#27573;&#30340;&#26053;&#34892;&#26368;&#23481;&#26131;&#20986;&#29694;&#33298;&#26381;&#30340;&#27683;&#27675;&#65306;&#22823;&#23478;&#24050;&#32147;&#32722;&#24931;&#19968;&#36215;&#20986;&#30332;&#12289;&#21507;&#26481;&#35199;&#12289;&#38568;&#25163;&#21483;&#20154;&#20358;&#19968;&#24373;&#29031;&#29255;&#12290;</p>
       </div>
       <div class="masonry">
-          <figure class="photo-card" data-src="images/P_20250531_000951.jpg" data-caption="2025/05/31 00:09:51">
-            <img loading="lazy" src="images/P_20250531_000951.jpg" alt="2025/05/31 00:09:51" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_000951.jpg" data-preview="images/P_20250531_000951.jpg" data-caption="2025/05/31 00:09:51">
+            <img loading="lazy" src="images/P_20250531_000951.jpg" alt="2025/05/31 00:09:51" width="960" height="1280">
             <figcaption>2025/05/31 00:09:51</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_001058.jpg" data-caption="2025/05/31 00:10:58">
-            <img loading="lazy" src="images/P_20250531_001058.jpg" alt="2025/05/31 00:10:58" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_001058.jpg" data-preview="images/P_20250531_001058.jpg" data-caption="2025/05/31 00:10:58">
+            <img loading="lazy" src="images/P_20250531_001058.jpg" alt="2025/05/31 00:10:58" width="960" height="1280">
             <figcaption>2025/05/31 00:10:58</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_123140.jpg" data-caption="2025/05/31 12:31:40">
-            <img loading="lazy" src="images/P_20250531_123140.jpg" alt="2025/05/31 12:31:40" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_123140.jpg" data-preview="images/P_20250531_123140.jpg" data-caption="2025/05/31 12:31:40">
+            <img loading="lazy" src="images/P_20250531_123140.jpg" alt="2025/05/31 12:31:40" width="960" height="1280">
             <figcaption>2025/05/31 12:31:40</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_133427.jpg" data-caption="2025/05/31 13:34:27">
-            <img loading="lazy" src="images/P_20250531_133427.jpg" alt="2025/05/31 13:34:27" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_133427.jpg" data-preview="images/P_20250531_133427.jpg" data-caption="2025/05/31 13:34:27">
+            <img loading="lazy" src="images/P_20250531_133427.jpg" alt="2025/05/31 13:34:27" width="960" height="1280">
             <figcaption>2025/05/31 13:34:27</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_133439.jpg" data-caption="2025/05/31 13:34:39">
-            <img loading="lazy" src="images/P_20250531_133439.jpg" alt="2025/05/31 13:34:39" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_133439.jpg" data-preview="images/P_20250531_133439.jpg" data-caption="2025/05/31 13:34:39">
+            <img loading="lazy" src="images/P_20250531_133439.jpg" alt="2025/05/31 13:34:39" width="1280" height="960">
             <figcaption>2025/05/31 13:34:39</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_133520.jpg" data-caption="2025/05/31 13:35:20">
-            <img loading="lazy" src="images/P_20250531_133520.jpg" alt="2025/05/31 13:35:20" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_133520.jpg" data-preview="images/P_20250531_133520.jpg" data-caption="2025/05/31 13:35:20">
+            <img loading="lazy" src="images/P_20250531_133520.jpg" alt="2025/05/31 13:35:20" width="1280" height="960">
             <figcaption>2025/05/31 13:35:20</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_133602.jpg" data-caption="2025/05/31 13:36:02">
-            <img loading="lazy" src="images/P_20250531_133602.jpg" alt="2025/05/31 13:36:02" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_133602.jpg" data-preview="images/P_20250531_133602.jpg" data-caption="2025/05/31 13:36:02">
+            <img loading="lazy" src="images/P_20250531_133602.jpg" alt="2025/05/31 13:36:02" width="960" height="1280">
             <figcaption>2025/05/31 13:36:02</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_133729.jpg" data-caption="2025/05/31 13:37:29">
-            <img loading="lazy" src="images/P_20250531_133729.jpg" alt="2025/05/31 13:37:29" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_133729.jpg" data-preview="images/P_20250531_133729.jpg" data-caption="2025/05/31 13:37:29">
+            <img loading="lazy" src="images/P_20250531_133729.jpg" alt="2025/05/31 13:37:29" width="720" height="1280">
             <figcaption>2025/05/31 13:37:29</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_134306.jpg" data-caption="2025/05/31 13:43:06">
-            <img loading="lazy" src="images/P_20250531_134306.jpg" alt="2025/05/31 13:43:06" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_134306.jpg" data-preview="images/P_20250531_134306.jpg" data-caption="2025/05/31 13:43:06">
+            <img loading="lazy" src="images/P_20250531_134306.jpg" alt="2025/05/31 13:43:06" width="960" height="1280">
             <figcaption>2025/05/31 13:43:06</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_135029.jpg" data-caption="2025/05/31 13:50:29">
-            <img loading="lazy" src="images/P_20250531_135029.jpg" alt="2025/05/31 13:50:29" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_135029.jpg" data-preview="images/P_20250531_135029.jpg" data-caption="2025/05/31 13:50:29">
+            <img loading="lazy" src="images/P_20250531_135029.jpg" alt="2025/05/31 13:50:29" width="720" height="1280">
             <figcaption>2025/05/31 13:50:29</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_140533.jpg" data-caption="2025/05/31 14:05:33">
-            <img loading="lazy" src="images/P_20250531_140533.jpg" alt="2025/05/31 14:05:33" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_140533.jpg" data-preview="images/P_20250531_140533.jpg" data-caption="2025/05/31 14:05:33">
+            <img loading="lazy" src="images/P_20250531_140533.jpg" alt="2025/05/31 14:05:33" width="960" height="1280">
             <figcaption>2025/05/31 14:05:33</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_145530.jpg" data-caption="2025/05/31 14:55:30">
-            <img loading="lazy" src="images/P_20250531_145530.jpg" alt="2025/05/31 14:55:30" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_145530.jpg" data-preview="images/P_20250531_145530.jpg" data-caption="2025/05/31 14:55:30">
+            <img loading="lazy" src="images/P_20250531_145530.jpg" alt="2025/05/31 14:55:30" width="1280" height="960">
             <figcaption>2025/05/31 14:55:30</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_145616.jpg" data-caption="2025/05/31 14:56:16">
-            <img loading="lazy" src="images/P_20250531_145616.jpg" alt="2025/05/31 14:56:16" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_145616.jpg" data-preview="images/P_20250531_145616.jpg" data-caption="2025/05/31 14:56:16">
+            <img loading="lazy" src="images/P_20250531_145616.jpg" alt="2025/05/31 14:56:16" width="960" height="1280">
             <figcaption>2025/05/31 14:56:16</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_145957.jpg" data-caption="2025/05/31 14:59:57">
-            <img loading="lazy" src="images/P_20250531_145957.jpg" alt="2025/05/31 14:59:57" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_145957.jpg" data-preview="images/P_20250531_145957.jpg" data-caption="2025/05/31 14:59:57">
+            <img loading="lazy" src="images/P_20250531_145957.jpg" alt="2025/05/31 14:59:57" width="960" height="1280">
             <figcaption>2025/05/31 14:59:57</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_150344.jpg" data-caption="2025/05/31 15:03:44">
-            <img loading="lazy" src="images/P_20250531_150344.jpg" alt="2025/05/31 15:03:44" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_150344.jpg" data-preview="images/P_20250531_150344.jpg" data-caption="2025/05/31 15:03:44">
+            <img loading="lazy" src="images/P_20250531_150344.jpg" alt="2025/05/31 15:03:44" width="960" height="1280">
             <figcaption>2025/05/31 15:03:44</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_150352.jpg" data-caption="2025/05/31 15:03:52">
-            <img loading="lazy" src="images/P_20250531_150352.jpg" alt="2025/05/31 15:03:52" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_150352.jpg" data-preview="images/P_20250531_150352.jpg" data-caption="2025/05/31 15:03:52">
+            <img loading="lazy" src="images/P_20250531_150352.jpg" alt="2025/05/31 15:03:52" width="1280" height="960">
             <figcaption>2025/05/31 15:03:52</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_150425.jpg" data-caption="2025/05/31 15:04:25">
-            <img loading="lazy" src="images/P_20250531_150425.jpg" alt="2025/05/31 15:04:25" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_150425.jpg" data-preview="images/P_20250531_150425.jpg" data-caption="2025/05/31 15:04:25">
+            <img loading="lazy" src="images/P_20250531_150425.jpg" alt="2025/05/31 15:04:25" width="720" height="1280">
             <figcaption>2025/05/31 15:04:25</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_150427.jpg" data-caption="2025/05/31 15:04:27">
-            <img loading="lazy" src="images/P_20250531_150427.jpg" alt="2025/05/31 15:04:27" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_150427.jpg" data-preview="images/P_20250531_150427.jpg" data-caption="2025/05/31 15:04:27">
+            <img loading="lazy" src="images/P_20250531_150427.jpg" alt="2025/05/31 15:04:27" width="720" height="1280">
             <figcaption>2025/05/31 15:04:27</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_150428.jpg" data-caption="2025/05/31 15:04:28">
-            <img loading="lazy" src="images/P_20250531_150428.jpg" alt="2025/05/31 15:04:28" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_150428.jpg" data-preview="images/P_20250531_150428.jpg" data-caption="2025/05/31 15:04:28">
+            <img loading="lazy" src="images/P_20250531_150428.jpg" alt="2025/05/31 15:04:28" width="720" height="1280">
             <figcaption>2025/05/31 15:04:28</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_150442.jpg" data-caption="2025/05/31 15:04:42">
-            <img loading="lazy" src="images/P_20250531_150442.jpg" alt="2025/05/31 15:04:42" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_150442.jpg" data-preview="images/P_20250531_150442.jpg" data-caption="2025/05/31 15:04:42">
+            <img loading="lazy" src="images/P_20250531_150442.jpg" alt="2025/05/31 15:04:42" width="960" height="1280">
             <figcaption>2025/05/31 15:04:42</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_150449.jpg" data-caption="2025/05/31 15:04:49">
-            <img loading="lazy" src="images/P_20250531_150449.jpg" alt="2025/05/31 15:04:49" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_150449.jpg" data-preview="images/P_20250531_150449.jpg" data-caption="2025/05/31 15:04:49">
+            <img loading="lazy" src="images/P_20250531_150449.jpg" alt="2025/05/31 15:04:49" width="960" height="1280">
             <figcaption>2025/05/31 15:04:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_150455.jpg" data-caption="2025/05/31 15:04:55">
-            <img loading="lazy" src="images/P_20250531_150455.jpg" alt="2025/05/31 15:04:55" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_150455.jpg" data-preview="images/P_20250531_150455.jpg" data-caption="2025/05/31 15:04:55">
+            <img loading="lazy" src="images/P_20250531_150455.jpg" alt="2025/05/31 15:04:55" width="1280" height="960">
             <figcaption>2025/05/31 15:04:55</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_152015.jpg" data-caption="2025/05/31 15:20:15">
-            <img loading="lazy" src="images/P_20250531_152015.jpg" alt="2025/05/31 15:20:15" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_152015.jpg" data-preview="images/P_20250531_152015.jpg" data-caption="2025/05/31 15:20:15">
+            <img loading="lazy" src="images/P_20250531_152015.jpg" alt="2025/05/31 15:20:15" width="960" height="1280">
             <figcaption>2025/05/31 15:20:15</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_153517.jpg" data-caption="2025/05/31 15:35:17">
-            <img loading="lazy" src="images/P_20250531_153517.jpg" alt="2025/05/31 15:35:17" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_153517.jpg" data-preview="images/P_20250531_153517.jpg" data-caption="2025/05/31 15:35:17">
+            <img loading="lazy" src="images/P_20250531_153517.jpg" alt="2025/05/31 15:35:17" width="960" height="1280">
             <figcaption>2025/05/31 15:35:17</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_153527.jpg" data-caption="2025/05/31 15:35:27">
-            <img loading="lazy" src="images/P_20250531_153527.jpg" alt="2025/05/31 15:35:27" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_153527.jpg" data-preview="images/P_20250531_153527.jpg" data-caption="2025/05/31 15:35:27">
+            <img loading="lazy" src="images/P_20250531_153527.jpg" alt="2025/05/31 15:35:27" width="1280" height="960">
             <figcaption>2025/05/31 15:35:27</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_153556.jpg" data-caption="2025/05/31 15:35:56">
-            <img loading="lazy" src="images/P_20250531_153556.jpg" alt="2025/05/31 15:35:56" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_153556.jpg" data-preview="images/P_20250531_153556.jpg" data-caption="2025/05/31 15:35:56">
+            <img loading="lazy" src="images/P_20250531_153556.jpg" alt="2025/05/31 15:35:56" width="960" height="1280">
             <figcaption>2025/05/31 15:35:56</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_162944.jpg" data-caption="2025/05/31 16:29:44">
-            <img loading="lazy" src="images/P_20250531_162944.jpg" alt="2025/05/31 16:29:44" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_162944.jpg" data-preview="images/P_20250531_162944.jpg" data-caption="2025/05/31 16:29:44">
+            <img loading="lazy" src="images/P_20250531_162944.jpg" alt="2025/05/31 16:29:44" width="960" height="1280">
             <figcaption>2025/05/31 16:29:44</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_163328.jpg" data-caption="2025/05/31 16:33:28">
-            <img loading="lazy" src="images/P_20250531_163328.jpg" alt="2025/05/31 16:33:28" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_163328.jpg" data-preview="images/P_20250531_163328.jpg" data-caption="2025/05/31 16:33:28">
+            <img loading="lazy" src="images/P_20250531_163328.jpg" alt="2025/05/31 16:33:28" width="960" height="1280">
             <figcaption>2025/05/31 16:33:28</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_163341.jpg" data-caption="2025/05/31 16:33:41">
-            <img loading="lazy" src="images/P_20250531_163341.jpg" alt="2025/05/31 16:33:41" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_163341.jpg" data-preview="images/P_20250531_163341.jpg" data-caption="2025/05/31 16:33:41">
+            <img loading="lazy" src="images/P_20250531_163341.jpg" alt="2025/05/31 16:33:41" width="1280" height="960">
             <figcaption>2025/05/31 16:33:41</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_163623.jpg" data-caption="2025/05/31 16:36:23">
-            <img loading="lazy" src="images/P_20250531_163623.jpg" alt="2025/05/31 16:36:23" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_163623.jpg" data-preview="images/P_20250531_163623.jpg" data-caption="2025/05/31 16:36:23">
+            <img loading="lazy" src="images/P_20250531_163623.jpg" alt="2025/05/31 16:36:23" width="960" height="1280">
             <figcaption>2025/05/31 16:36:23</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_171905.jpg" data-caption="2025/05/31 17:19:05">
-            <img loading="lazy" src="images/P_20250531_171905.jpg" alt="2025/05/31 17:19:05" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_171905.jpg" data-preview="images/P_20250531_171905.jpg" data-caption="2025/05/31 17:19:05">
+            <img loading="lazy" src="images/P_20250531_171905.jpg" alt="2025/05/31 17:19:05" width="1280" height="960">
             <figcaption>2025/05/31 17:19:05</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_171908.jpg" data-caption="2025/05/31 17:19:08">
-            <img loading="lazy" src="images/P_20250531_171908.jpg" alt="2025/05/31 17:19:08" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_171908.jpg" data-preview="images/P_20250531_171908.jpg" data-caption="2025/05/31 17:19:08">
+            <img loading="lazy" src="images/P_20250531_171908.jpg" alt="2025/05/31 17:19:08" width="960" height="1280">
             <figcaption>2025/05/31 17:19:08</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_172428.jpg" data-caption="2025/05/31 17:24:28">
-            <img loading="lazy" src="images/P_20250531_172428.jpg" alt="2025/05/31 17:24:28" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_172428.jpg" data-preview="images/P_20250531_172428.jpg" data-caption="2025/05/31 17:24:28">
+            <img loading="lazy" src="images/P_20250531_172428.jpg" alt="2025/05/31 17:24:28" width="1280" height="960">
             <figcaption>2025/05/31 17:24:28</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_173404.jpg" data-caption="2025/05/31 17:34:04">
-            <img loading="lazy" src="images/P_20250531_173404.jpg" alt="2025/05/31 17:34:04" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_173404.jpg" data-preview="images/P_20250531_173404.jpg" data-caption="2025/05/31 17:34:04">
+            <img loading="lazy" src="images/P_20250531_173404.jpg" alt="2025/05/31 17:34:04" width="960" height="1280">
             <figcaption>2025/05/31 17:34:04</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_191049.jpg" data-caption="2025/05/31 19:10:49">
-            <img loading="lazy" src="images/P_20250531_191049.jpg" alt="2025/05/31 19:10:49" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_191049.jpg" data-preview="images/P_20250531_191049.jpg" data-caption="2025/05/31 19:10:49">
+            <img loading="lazy" src="images/P_20250531_191049.jpg" alt="2025/05/31 19:10:49" width="960" height="1280">
             <figcaption>2025/05/31 19:10:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_194749.jpg" data-caption="2025/05/31 19:47:49">
-            <img loading="lazy" src="images/P_20250531_194749.jpg" alt="2025/05/31 19:47:49" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_194749.jpg" data-preview="images/P_20250531_194749.jpg" data-caption="2025/05/31 19:47:49">
+            <img loading="lazy" src="images/P_20250531_194749.jpg" alt="2025/05/31 19:47:49" width="1280" height="960">
             <figcaption>2025/05/31 19:47:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_194802.jpg" data-caption="2025/05/31 19:48:02">
-            <img loading="lazy" src="images/P_20250531_194802.jpg" alt="2025/05/31 19:48:02" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_194802.jpg" data-preview="images/P_20250531_194802.jpg" data-caption="2025/05/31 19:48:02">
+            <img loading="lazy" src="images/P_20250531_194802.jpg" alt="2025/05/31 19:48:02" width="960" height="1280">
             <figcaption>2025/05/31 19:48:02</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250531_195153.jpg" data-caption="2025/05/31 19:51:53">
-            <img loading="lazy" src="images/P_20250531_195153.jpg" alt="2025/05/31 19:51:53" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250531_195153.jpg" data-preview="images/P_20250531_195153.jpg" data-caption="2025/05/31 19:51:53">
+            <img loading="lazy" src="images/P_20250531_195153.jpg" alt="2025/05/31 19:51:53" width="960" height="1280">
             <figcaption>2025/05/31 19:51:53</figcaption>
           </figure>
       </div>
     </section>
-    <section class="day-section">
+    <section class="section day-section">
       <div class="day-header">
         <p class="eyebrow">&#26053;&#34892;&#26085;&#35352;</p>
-        <h2>Day 5 | &#25563;&#22478;&#24066;&#65292;&#36814;&#25509;&#37325;&#24950;</h2>
-        <p>&#26032;&#30340;&#22478;&#24066;&#24118;&#20358;&#26032;&#30340;&#35222;&#35258;&#31680;&#22863;&#65292;&#29031;&#29255;&#37324;&#30340;&#31354;&#38291;&#24863;&#21644;&#39118;&#26684;&#20063;&#36319;&#21069;&#24190;&#22825;&#24456;&#19981;&#19968;&#27171;&#12290;</p>
+        <h2>Day 5 | &#25563;&#22478;&#24066;&#65292;&#36914;&#20837;&#37325;&#24950;</h2>
+        <p>&#21040;&#20102;&#37325;&#24950;&#20043;&#24460;&#65292;&#30059;&#38754;&#30340;&#39080;&#26684;&#20063;&#36319;&#33879;&#25563;&#20102;&#19968;&#31278;&#21619;&#36947;&#12290;&#31435;&#39636;&#30340;&#22478;&#24066;&#32218;&#26781;&#65292;&#35731;&#29031;&#29255;&#26356;&#20687;&#26053;&#34892;&#24433;&#38598;&#12290;</p>
       </div>
       <div class="masonry">
-          <figure class="photo-card" data-src="images/P_20250601_095600.jpg" data-caption="2025/06/01 09:56:00">
-            <img loading="lazy" src="images/P_20250601_095600.jpg" alt="2025/06/01 09:56:00" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_095600.jpg" data-preview="images/P_20250601_095600.jpg" data-caption="2025/06/01 09:56:00">
+            <img loading="lazy" src="images/P_20250601_095600.jpg" alt="2025/06/01 09:56:00" width="1280" height="960">
             <figcaption>2025/06/01 09:56:00</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_120041.jpg" data-caption="2025/06/01 12:00:41">
-            <img loading="lazy" src="images/P_20250601_120041.jpg" alt="2025/06/01 12:00:41" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_120041.jpg" data-preview="images/P_20250601_120041.jpg" data-caption="2025/06/01 12:00:41">
+            <img loading="lazy" src="images/P_20250601_120041.jpg" alt="2025/06/01 12:00:41" width="720" height="1280">
             <figcaption>2025/06/01 12:00:41</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_120055.jpg" data-caption="2025/06/01 12:00:55">
-            <img loading="lazy" src="images/P_20250601_120055.jpg" alt="2025/06/01 12:00:55" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_120055.jpg" data-preview="images/P_20250601_120055.jpg" data-caption="2025/06/01 12:00:55">
+            <img loading="lazy" src="images/P_20250601_120055.jpg" alt="2025/06/01 12:00:55" width="960" height="1280">
             <figcaption>2025/06/01 12:00:55</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_121204.jpg" data-caption="2025/06/01 12:12:04">
-            <img loading="lazy" src="images/P_20250601_121204.jpg" alt="2025/06/01 12:12:04" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_121204.jpg" data-preview="images/P_20250601_121204.jpg" data-caption="2025/06/01 12:12:04">
+            <img loading="lazy" src="images/P_20250601_121204.jpg" alt="2025/06/01 12:12:04" width="1280" height="960">
             <figcaption>2025/06/01 12:12:04</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_121741.jpg" data-caption="2025/06/01 12:17:41">
-            <img loading="lazy" src="images/P_20250601_121741.jpg" alt="2025/06/01 12:17:41" width="640" height="360">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_121741.jpg" data-preview="images/P_20250601_121741.jpg" data-caption="2025/06/01 12:17:41">
+            <img loading="lazy" src="images/P_20250601_121741.jpg" alt="2025/06/01 12:17:41" width="1280" height="720">
             <figcaption>2025/06/01 12:17:41</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_124136.jpg" data-caption="2025/06/01 12:41:36">
-            <img loading="lazy" src="images/P_20250601_124136.jpg" alt="2025/06/01 12:41:36" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_124136.jpg" data-preview="images/P_20250601_124136.jpg" data-caption="2025/06/01 12:41:36">
+            <img loading="lazy" src="images/P_20250601_124136.jpg" alt="2025/06/01 12:41:36" width="960" height="1280">
             <figcaption>2025/06/01 12:41:36</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_124149.jpg" data-caption="2025/06/01 12:41:49">
-            <img loading="lazy" src="images/P_20250601_124149.jpg" alt="2025/06/01 12:41:49" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_124149.jpg" data-preview="images/P_20250601_124149.jpg" data-caption="2025/06/01 12:41:49">
+            <img loading="lazy" src="images/P_20250601_124149.jpg" alt="2025/06/01 12:41:49" width="1280" height="960">
             <figcaption>2025/06/01 12:41:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_130119.jpg" data-caption="2025/06/01 13:01:19">
-            <img loading="lazy" src="images/P_20250601_130119.jpg" alt="2025/06/01 13:01:19" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_130119.jpg" data-preview="images/P_20250601_130119.jpg" data-caption="2025/06/01 13:01:19">
+            <img loading="lazy" src="images/P_20250601_130119.jpg" alt="2025/06/01 13:01:19" width="960" height="1280">
             <figcaption>2025/06/01 13:01:19</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_130132.jpg" data-caption="2025/06/01 13:01:32">
-            <img loading="lazy" src="images/P_20250601_130132.jpg" alt="2025/06/01 13:01:32" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_130132.jpg" data-preview="images/P_20250601_130132.jpg" data-caption="2025/06/01 13:01:32">
+            <img loading="lazy" src="images/P_20250601_130132.jpg" alt="2025/06/01 13:01:32" width="1280" height="960">
             <figcaption>2025/06/01 13:01:32</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_130305.jpg" data-caption="2025/06/01 13:03:05">
-            <img loading="lazy" src="images/P_20250601_130305.jpg" alt="2025/06/01 13:03:05" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_130305.jpg" data-preview="images/P_20250601_130305.jpg" data-caption="2025/06/01 13:03:05">
+            <img loading="lazy" src="images/P_20250601_130305.jpg" alt="2025/06/01 13:03:05" width="1280" height="960">
             <figcaption>2025/06/01 13:03:05</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_131949.jpg" data-caption="2025/06/01 13:19:49">
-            <img loading="lazy" src="images/P_20250601_131949.jpg" alt="2025/06/01 13:19:49" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_131949.jpg" data-preview="images/P_20250601_131949.jpg" data-caption="2025/06/01 13:19:49">
+            <img loading="lazy" src="images/P_20250601_131949.jpg" alt="2025/06/01 13:19:49" width="960" height="1280">
             <figcaption>2025/06/01 13:19:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_132010.jpg" data-caption="2025/06/01 13:20:10">
-            <img loading="lazy" src="images/P_20250601_132010.jpg" alt="2025/06/01 13:20:10" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_132010.jpg" data-preview="images/P_20250601_132010.jpg" data-caption="2025/06/01 13:20:10">
+            <img loading="lazy" src="images/P_20250601_132010.jpg" alt="2025/06/01 13:20:10" width="960" height="1280">
             <figcaption>2025/06/01 13:20:10</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_132214.jpg" data-caption="2025/06/01 13:22:14">
-            <img loading="lazy" src="images/P_20250601_132214.jpg" alt="2025/06/01 13:22:14" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_132214.jpg" data-preview="images/P_20250601_132214.jpg" data-caption="2025/06/01 13:22:14">
+            <img loading="lazy" src="images/P_20250601_132214.jpg" alt="2025/06/01 13:22:14" width="960" height="1280">
             <figcaption>2025/06/01 13:22:14</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_132532.jpg" data-caption="2025/06/01 13:25:32">
-            <img loading="lazy" src="images/P_20250601_132532.jpg" alt="2025/06/01 13:25:32" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_132532.jpg" data-preview="images/P_20250601_132532.jpg" data-caption="2025/06/01 13:25:32">
+            <img loading="lazy" src="images/P_20250601_132532.jpg" alt="2025/06/01 13:25:32" width="960" height="1280">
             <figcaption>2025/06/01 13:25:32</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_132634.jpg" data-caption="2025/06/01 13:26:34">
-            <img loading="lazy" src="images/P_20250601_132634.jpg" alt="2025/06/01 13:26:34" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_132634.jpg" data-preview="images/P_20250601_132634.jpg" data-caption="2025/06/01 13:26:34">
+            <img loading="lazy" src="images/P_20250601_132634.jpg" alt="2025/06/01 13:26:34" width="960" height="1280">
             <figcaption>2025/06/01 13:26:34</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_132740.jpg" data-caption="2025/06/01 13:27:40">
-            <img loading="lazy" src="images/P_20250601_132740.jpg" alt="2025/06/01 13:27:40" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_132740.jpg" data-preview="images/P_20250601_132740.jpg" data-caption="2025/06/01 13:27:40">
+            <img loading="lazy" src="images/P_20250601_132740.jpg" alt="2025/06/01 13:27:40" width="1280" height="960">
             <figcaption>2025/06/01 13:27:40</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_133211.jpg" data-caption="2025/06/01 13:32:11">
-            <img loading="lazy" src="images/P_20250601_133211.jpg" alt="2025/06/01 13:32:11" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_133211.jpg" data-preview="images/P_20250601_133211.jpg" data-caption="2025/06/01 13:32:11">
+            <img loading="lazy" src="images/P_20250601_133211.jpg" alt="2025/06/01 13:32:11" width="960" height="1280">
             <figcaption>2025/06/01 13:32:11</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_144149.jpg" data-caption="2025/06/01 14:41:49">
-            <img loading="lazy" src="images/P_20250601_144149.jpg" alt="2025/06/01 14:41:49" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_144149.jpg" data-preview="images/P_20250601_144149.jpg" data-caption="2025/06/01 14:41:49">
+            <img loading="lazy" src="images/P_20250601_144149.jpg" alt="2025/06/01 14:41:49" width="960" height="1280">
             <figcaption>2025/06/01 14:41:49</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_144753.jpg" data-caption="2025/06/01 14:47:53">
-            <img loading="lazy" src="images/P_20250601_144753.jpg" alt="2025/06/01 14:47:53" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_144753.jpg" data-preview="images/P_20250601_144753.jpg" data-caption="2025/06/01 14:47:53">
+            <img loading="lazy" src="images/P_20250601_144753.jpg" alt="2025/06/01 14:47:53" width="960" height="1280">
             <figcaption>2025/06/01 14:47:53</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_152347.jpg" data-caption="2025/06/01 15:23:47">
-            <img loading="lazy" src="images/P_20250601_152347.jpg" alt="2025/06/01 15:23:47" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_152347.jpg" data-preview="images/P_20250601_152347.jpg" data-caption="2025/06/01 15:23:47">
+            <img loading="lazy" src="images/P_20250601_152347.jpg" alt="2025/06/01 15:23:47" width="960" height="1280">
             <figcaption>2025/06/01 15:23:47</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_152818.jpg" data-caption="2025/06/01 15:28:18">
-            <img loading="lazy" src="images/P_20250601_152818.jpg" alt="2025/06/01 15:28:18" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_152818.jpg" data-preview="images/P_20250601_152818.jpg" data-caption="2025/06/01 15:28:18">
+            <img loading="lazy" src="images/P_20250601_152818.jpg" alt="2025/06/01 15:28:18" width="960" height="1280">
             <figcaption>2025/06/01 15:28:18</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_180018.jpg" data-caption="2025/06/01 18:00:18">
-            <img loading="lazy" src="images/P_20250601_180018.jpg" alt="2025/06/01 18:00:18" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_180018.jpg" data-preview="images/P_20250601_180018.jpg" data-caption="2025/06/01 18:00:18">
+            <img loading="lazy" src="images/P_20250601_180018.jpg" alt="2025/06/01 18:00:18" width="960" height="1280">
             <figcaption>2025/06/01 18:00:18</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_182330.jpg" data-caption="2025/06/01 18:23:30">
-            <img loading="lazy" src="images/P_20250601_182330.jpg" alt="2025/06/01 18:23:30" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_182330.jpg" data-preview="images/P_20250601_182330.jpg" data-caption="2025/06/01 18:23:30">
+            <img loading="lazy" src="images/P_20250601_182330.jpg" alt="2025/06/01 18:23:30" width="1280" height="960">
             <figcaption>2025/06/01 18:23:30</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_201712.jpg" data-caption="2025/06/01 20:17:12">
-            <img loading="lazy" src="images/P_20250601_201712.jpg" alt="2025/06/01 20:17:12" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_201712.jpg" data-preview="images/P_20250601_201712.jpg" data-caption="2025/06/01 20:17:12">
+            <img loading="lazy" src="images/P_20250601_201712.jpg" alt="2025/06/01 20:17:12" width="960" height="1280">
             <figcaption>2025/06/01 20:17:12</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_201718.jpg" data-caption="2025/06/01 20:17:18">
-            <img loading="lazy" src="images/P_20250601_201718.jpg" alt="2025/06/01 20:17:18" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_201718.jpg" data-preview="images/P_20250601_201718.jpg" data-caption="2025/06/01 20:17:18">
+            <img loading="lazy" src="images/P_20250601_201718.jpg" alt="2025/06/01 20:17:18" width="960" height="1280">
             <figcaption>2025/06/01 20:17:18</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_202037.jpg" data-caption="2025/06/01 20:20:37">
-            <img loading="lazy" src="images/P_20250601_202037.jpg" alt="2025/06/01 20:20:37" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_202037.jpg" data-preview="images/P_20250601_202037.jpg" data-caption="2025/06/01 20:20:37">
+            <img loading="lazy" src="images/P_20250601_202037.jpg" alt="2025/06/01 20:20:37" width="960" height="1280">
             <figcaption>2025/06/01 20:20:37</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_202422.jpg" data-caption="2025/06/01 20:24:22">
-            <img loading="lazy" src="images/P_20250601_202422.jpg" alt="2025/06/01 20:24:22" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_202422.jpg" data-preview="images/P_20250601_202422.jpg" data-caption="2025/06/01 20:24:22">
+            <img loading="lazy" src="images/P_20250601_202422.jpg" alt="2025/06/01 20:24:22" width="960" height="1280">
             <figcaption>2025/06/01 20:24:22</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250601_203423.jpg" data-caption="2025/06/01 20:34:23">
-            <img loading="lazy" src="images/P_20250601_203423.jpg" alt="2025/06/01 20:34:23" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250601_203423.jpg" data-preview="images/P_20250601_203423.jpg" data-caption="2025/06/01 20:34:23">
+            <img loading="lazy" src="images/P_20250601_203423.jpg" alt="2025/06/01 20:34:23" width="960" height="1280">
             <figcaption>2025/06/01 20:34:23</figcaption>
           </figure>
       </div>
     </section>
-    <section class="day-section">
+    <section class="section day-section">
       <div class="day-header">
         <p class="eyebrow">&#26053;&#34892;&#26085;&#35352;</p>
-        <h2>Day 6 | &#23665;&#22478;&#27493;&#35519;&#33287;&#22812;&#26223;</h2>
-        <p>&#25509;&#36817;&#26053;&#31243;&#23614;&#32882;&#65292;&#29031;&#29255;&#35041;&#26377;&#24456;&#22810;&#29983;&#27963;&#24863;&#24456;&#37325;&#30340;&#29255;&#27573;&#65292;&#29305;&#21029;&#36969;&#21512;&#20570;&#25104;&#20687;&#32178;&#35468;&#19968;&#27171;&#30340;&#39006;&#22411;&#12290;</p>
+        <h2>Day 6 | &#23665;&#22478;&#30340;&#30333;&#22825;&#33287;&#22812;&#33394;</h2>
+        <p>&#36889;&#19968;&#22825;&#26377;&#24456;&#22810;&#23665;&#22478;&#30340;&#30475;&#40670;&#65292;&#27974;&#26223;&#12289;&#34903;&#26223;&#12289;&#22812;&#33394;&#21644;&#21507;&#30340;&#37117;&#38750;&#24120;&#23436;&#25972;&#65292;&#20063;&#24456;&#20687;&#26053;&#34892;&#30340;&#39640;&#28526;&#26085;&#12290;</p>
       </div>
       <div class="masonry">
-          <figure class="photo-card" data-src="images/P_20250602_101304.jpg" data-caption="2025/06/02 10:13:04">
-            <img loading="lazy" src="images/P_20250602_101304.jpg" alt="2025/06/02 10:13:04" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_101304.jpg" data-preview="images/P_20250602_101304.jpg" data-caption="2025/06/02 10:13:04">
+            <img loading="lazy" src="images/P_20250602_101304.jpg" alt="2025/06/02 10:13:04" width="960" height="1280">
             <figcaption>2025/06/02 10:13:04</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_102123.jpg" data-caption="2025/06/02 10:21:23">
-            <img loading="lazy" src="images/P_20250602_102123.jpg" alt="2025/06/02 10:21:23" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_102123.jpg" data-preview="images/P_20250602_102123.jpg" data-caption="2025/06/02 10:21:23">
+            <img loading="lazy" src="images/P_20250602_102123.jpg" alt="2025/06/02 10:21:23" width="1280" height="960">
             <figcaption>2025/06/02 10:21:23</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_102213.jpg" data-caption="2025/06/02 10:22:13">
-            <img loading="lazy" src="images/P_20250602_102213.jpg" alt="2025/06/02 10:22:13" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_102213.jpg" data-preview="images/P_20250602_102213.jpg" data-caption="2025/06/02 10:22:13">
+            <img loading="lazy" src="images/P_20250602_102213.jpg" alt="2025/06/02 10:22:13" width="1280" height="960">
             <figcaption>2025/06/02 10:22:13</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_102614.jpg" data-caption="2025/06/02 10:26:14">
-            <img loading="lazy" src="images/P_20250602_102614.jpg" alt="2025/06/02 10:26:14" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_102614.jpg" data-preview="images/P_20250602_102614.jpg" data-caption="2025/06/02 10:26:14">
+            <img loading="lazy" src="images/P_20250602_102614.jpg" alt="2025/06/02 10:26:14" width="960" height="1280">
             <figcaption>2025/06/02 10:26:14</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_143016.jpg" data-caption="2025/06/02 14:30:16">
-            <img loading="lazy" src="images/P_20250602_143016.jpg" alt="2025/06/02 14:30:16" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_143016.jpg" data-preview="images/P_20250602_143016.jpg" data-caption="2025/06/02 14:30:16">
+            <img loading="lazy" src="images/P_20250602_143016.jpg" alt="2025/06/02 14:30:16" width="960" height="1280">
             <figcaption>2025/06/02 14:30:16</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_145453.jpg" data-caption="2025/06/02 14:54:53">
-            <img loading="lazy" src="images/P_20250602_145453.jpg" alt="2025/06/02 14:54:53" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_145453.jpg" data-preview="images/P_20250602_145453.jpg" data-caption="2025/06/02 14:54:53">
+            <img loading="lazy" src="images/P_20250602_145453.jpg" alt="2025/06/02 14:54:53" width="720" height="1280">
             <figcaption>2025/06/02 14:54:53</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_145514.jpg" data-caption="2025/06/02 14:55:14">
-            <img loading="lazy" src="images/P_20250602_145514.jpg" alt="2025/06/02 14:55:14" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_145514.jpg" data-preview="images/P_20250602_145514.jpg" data-caption="2025/06/02 14:55:14">
+            <img loading="lazy" src="images/P_20250602_145514.jpg" alt="2025/06/02 14:55:14" width="720" height="1280">
             <figcaption>2025/06/02 14:55:14</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_150447.jpg" data-caption="2025/06/02 15:04:47">
-            <img loading="lazy" src="images/P_20250602_150447.jpg" alt="2025/06/02 15:04:47" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_150447.jpg" data-preview="images/P_20250602_150447.jpg" data-caption="2025/06/02 15:04:47">
+            <img loading="lazy" src="images/P_20250602_150447.jpg" alt="2025/06/02 15:04:47" width="1280" height="960">
             <figcaption>2025/06/02 15:04:47</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_150918.jpg" data-caption="2025/06/02 15:09:18">
-            <img loading="lazy" src="images/P_20250602_150918.jpg" alt="2025/06/02 15:09:18" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_150918.jpg" data-preview="images/P_20250602_150918.jpg" data-caption="2025/06/02 15:09:18">
+            <img loading="lazy" src="images/P_20250602_150918.jpg" alt="2025/06/02 15:09:18" width="1280" height="960">
             <figcaption>2025/06/02 15:09:18</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_150924.jpg" data-caption="2025/06/02 15:09:24">
-            <img loading="lazy" src="images/P_20250602_150924.jpg" alt="2025/06/02 15:09:24" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_150924.jpg" data-preview="images/P_20250602_150924.jpg" data-caption="2025/06/02 15:09:24">
+            <img loading="lazy" src="images/P_20250602_150924.jpg" alt="2025/06/02 15:09:24" width="1280" height="960">
             <figcaption>2025/06/02 15:09:24</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_151034.jpg" data-caption="2025/06/02 15:10:34">
-            <img loading="lazy" src="images/P_20250602_151034.jpg" alt="2025/06/02 15:10:34" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_151034.jpg" data-preview="images/P_20250602_151034.jpg" data-caption="2025/06/02 15:10:34">
+            <img loading="lazy" src="images/P_20250602_151034.jpg" alt="2025/06/02 15:10:34" width="1280" height="960">
             <figcaption>2025/06/02 15:10:34</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_151807.jpg" data-caption="2025/06/02 15:18:07">
-            <img loading="lazy" src="images/P_20250602_151807.jpg" alt="2025/06/02 15:18:07" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_151807.jpg" data-preview="images/P_20250602_151807.jpg" data-caption="2025/06/02 15:18:07">
+            <img loading="lazy" src="images/P_20250602_151807.jpg" alt="2025/06/02 15:18:07" width="1280" height="960">
             <figcaption>2025/06/02 15:18:07</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_151818.jpg" data-caption="2025/06/02 15:18:18">
-            <img loading="lazy" src="images/P_20250602_151818.jpg" alt="2025/06/02 15:18:18" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_151818.jpg" data-preview="images/P_20250602_151818.jpg" data-caption="2025/06/02 15:18:18">
+            <img loading="lazy" src="images/P_20250602_151818.jpg" alt="2025/06/02 15:18:18" width="1280" height="960">
             <figcaption>2025/06/02 15:18:18</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_152726.jpg" data-caption="2025/06/02 15:27:26">
-            <img loading="lazy" src="images/P_20250602_152726.jpg" alt="2025/06/02 15:27:26" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_152726.jpg" data-preview="images/P_20250602_152726.jpg" data-caption="2025/06/02 15:27:26">
+            <img loading="lazy" src="images/P_20250602_152726.jpg" alt="2025/06/02 15:27:26" width="1280" height="960">
             <figcaption>2025/06/02 15:27:26</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_152729.jpg" data-caption="2025/06/02 15:27:29">
-            <img loading="lazy" src="images/P_20250602_152729.jpg" alt="2025/06/02 15:27:29" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_152729.jpg" data-preview="images/P_20250602_152729.jpg" data-caption="2025/06/02 15:27:29">
+            <img loading="lazy" src="images/P_20250602_152729.jpg" alt="2025/06/02 15:27:29" width="1280" height="960">
             <figcaption>2025/06/02 15:27:29</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_152731.jpg" data-caption="2025/06/02 15:27:31">
-            <img loading="lazy" src="images/P_20250602_152731.jpg" alt="2025/06/02 15:27:31" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_152731.jpg" data-preview="images/P_20250602_152731.jpg" data-caption="2025/06/02 15:27:31">
+            <img loading="lazy" src="images/P_20250602_152731.jpg" alt="2025/06/02 15:27:31" width="1280" height="960">
             <figcaption>2025/06/02 15:27:31</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_152741.jpg" data-caption="2025/06/02 15:27:41">
-            <img loading="lazy" src="images/P_20250602_152741.jpg" alt="2025/06/02 15:27:41" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_152741.jpg" data-preview="images/P_20250602_152741.jpg" data-caption="2025/06/02 15:27:41">
+            <img loading="lazy" src="images/P_20250602_152741.jpg" alt="2025/06/02 15:27:41" width="1280" height="960">
             <figcaption>2025/06/02 15:27:41</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_153715.jpg" data-caption="2025/06/02 15:37:15">
-            <img loading="lazy" src="images/P_20250602_153715.jpg" alt="2025/06/02 15:37:15" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_153715.jpg" data-preview="images/P_20250602_153715.jpg" data-caption="2025/06/02 15:37:15">
+            <img loading="lazy" src="images/P_20250602_153715.jpg" alt="2025/06/02 15:37:15" width="960" height="1280">
             <figcaption>2025/06/02 15:37:15</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_155444.jpg" data-caption="2025/06/02 15:54:44">
-            <img loading="lazy" src="images/P_20250602_155444.jpg" alt="2025/06/02 15:54:44" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_155444.jpg" data-preview="images/P_20250602_155444.jpg" data-caption="2025/06/02 15:54:44">
+            <img loading="lazy" src="images/P_20250602_155444.jpg" alt="2025/06/02 15:54:44" width="960" height="1280">
             <figcaption>2025/06/02 15:54:44</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_163410.jpg" data-caption="2025/06/02 16:34:10">
-            <img loading="lazy" src="images/P_20250602_163410.jpg" alt="2025/06/02 16:34:10" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_163410.jpg" data-preview="images/P_20250602_163410.jpg" data-caption="2025/06/02 16:34:10">
+            <img loading="lazy" src="images/P_20250602_163410.jpg" alt="2025/06/02 16:34:10" width="1280" height="960">
             <figcaption>2025/06/02 16:34:10</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_164243.jpg" data-caption="2025/06/02 16:42:43">
-            <img loading="lazy" src="images/P_20250602_164243.jpg" alt="2025/06/02 16:42:43" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_164243.jpg" data-preview="images/P_20250602_164243.jpg" data-caption="2025/06/02 16:42:43">
+            <img loading="lazy" src="images/P_20250602_164243.jpg" alt="2025/06/02 16:42:43" width="1280" height="960">
             <figcaption>2025/06/02 16:42:43</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_164622.jpg" data-caption="2025/06/02 16:46:22">
-            <img loading="lazy" src="images/P_20250602_164622.jpg" alt="2025/06/02 16:46:22" width="640" height="148">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_164622.jpg" data-preview="images/P_20250602_164622.jpg" data-caption="2025/06/02 16:46:22">
+            <img loading="lazy" src="images/P_20250602_164622.jpg" alt="2025/06/02 16:46:22" width="1280" height="296">
             <figcaption>2025/06/02 16:46:22</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_164646.jpg" data-caption="2025/06/02 16:46:46">
-            <img loading="lazy" src="images/P_20250602_164646.jpg" alt="2025/06/02 16:46:46" width="640" height="100">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_164646.jpg" data-preview="images/P_20250602_164646.jpg" data-caption="2025/06/02 16:46:46">
+            <img loading="lazy" src="images/P_20250602_164646.jpg" alt="2025/06/02 16:46:46" width="1280" height="201">
             <figcaption>2025/06/02 16:46:46</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_164738.jpg" data-caption="2025/06/02 16:47:38">
-            <img loading="lazy" src="images/P_20250602_164738.jpg" alt="2025/06/02 16:47:38" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_164738.jpg" data-preview="images/P_20250602_164738.jpg" data-caption="2025/06/02 16:47:38">
+            <img loading="lazy" src="images/P_20250602_164738.jpg" alt="2025/06/02 16:47:38" width="1280" height="960">
             <figcaption>2025/06/02 16:47:38</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_165102.jpg" data-caption="2025/06/02 16:51:02">
-            <img loading="lazy" src="images/P_20250602_165102.jpg" alt="2025/06/02 16:51:02" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_165102.jpg" data-preview="images/P_20250602_165102.jpg" data-caption="2025/06/02 16:51:02">
+            <img loading="lazy" src="images/P_20250602_165102.jpg" alt="2025/06/02 16:51:02" width="960" height="1280">
             <figcaption>2025/06/02 16:51:02</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_165226.jpg" data-caption="2025/06/02 16:52:26">
-            <img loading="lazy" src="images/P_20250602_165226.jpg" alt="2025/06/02 16:52:26" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_165226.jpg" data-preview="images/P_20250602_165226.jpg" data-caption="2025/06/02 16:52:26">
+            <img loading="lazy" src="images/P_20250602_165226.jpg" alt="2025/06/02 16:52:26" width="1280" height="960">
             <figcaption>2025/06/02 16:52:26</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_165239.jpg" data-caption="2025/06/02 16:52:39">
-            <img loading="lazy" src="images/P_20250602_165239.jpg" alt="2025/06/02 16:52:39" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_165239.jpg" data-preview="images/P_20250602_165239.jpg" data-caption="2025/06/02 16:52:39">
+            <img loading="lazy" src="images/P_20250602_165239.jpg" alt="2025/06/02 16:52:39" width="960" height="1280">
             <figcaption>2025/06/02 16:52:39</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_165257.jpg" data-caption="2025/06/02 16:52:57">
-            <img loading="lazy" src="images/P_20250602_165257.jpg" alt="2025/06/02 16:52:57" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_165257.jpg" data-preview="images/P_20250602_165257.jpg" data-caption="2025/06/02 16:52:57">
+            <img loading="lazy" src="images/P_20250602_165257.jpg" alt="2025/06/02 16:52:57" width="960" height="1280">
             <figcaption>2025/06/02 16:52:57</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_165527.jpg" data-caption="2025/06/02 16:55:27">
-            <img loading="lazy" src="images/P_20250602_165527.jpg" alt="2025/06/02 16:55:27" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_165527.jpg" data-preview="images/P_20250602_165527.jpg" data-caption="2025/06/02 16:55:27">
+            <img loading="lazy" src="images/P_20250602_165527.jpg" alt="2025/06/02 16:55:27" width="1280" height="960">
             <figcaption>2025/06/02 16:55:27</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_182002.jpg" data-caption="2025/06/02 18:20:02">
-            <img loading="lazy" src="images/P_20250602_182002.jpg" alt="2025/06/02 18:20:02" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_182002.jpg" data-preview="images/P_20250602_182002.jpg" data-caption="2025/06/02 18:20:02">
+            <img loading="lazy" src="images/P_20250602_182002.jpg" alt="2025/06/02 18:20:02" width="1280" height="960">
             <figcaption>2025/06/02 18:20:02</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_182019.jpg" data-caption="2025/06/02 18:20:19">
-            <img loading="lazy" src="images/P_20250602_182019.jpg" alt="2025/06/02 18:20:19" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_182019.jpg" data-preview="images/P_20250602_182019.jpg" data-caption="2025/06/02 18:20:19">
+            <img loading="lazy" src="images/P_20250602_182019.jpg" alt="2025/06/02 18:20:19" width="1280" height="960">
             <figcaption>2025/06/02 18:20:19</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_182045.jpg" data-caption="2025/06/02 18:20:45">
-            <img loading="lazy" src="images/P_20250602_182045.jpg" alt="2025/06/02 18:20:45" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_182045.jpg" data-preview="images/P_20250602_182045.jpg" data-caption="2025/06/02 18:20:45">
+            <img loading="lazy" src="images/P_20250602_182045.jpg" alt="2025/06/02 18:20:45" width="960" height="1280">
             <figcaption>2025/06/02 18:20:45</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_182241.jpg" data-caption="2025/06/02 18:22:41">
-            <img loading="lazy" src="images/P_20250602_182241.jpg" alt="2025/06/02 18:22:41" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_182241.jpg" data-preview="images/P_20250602_182241.jpg" data-caption="2025/06/02 18:22:41">
+            <img loading="lazy" src="images/P_20250602_182241.jpg" alt="2025/06/02 18:22:41" width="960" height="1280">
             <figcaption>2025/06/02 18:22:41</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_182616.jpg" data-caption="2025/06/02 18:26:16">
-            <img loading="lazy" src="images/P_20250602_182616.jpg" alt="2025/06/02 18:26:16" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_182616.jpg" data-preview="images/P_20250602_182616.jpg" data-caption="2025/06/02 18:26:16">
+            <img loading="lazy" src="images/P_20250602_182616.jpg" alt="2025/06/02 18:26:16" width="960" height="1280">
             <figcaption>2025/06/02 18:26:16</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_182717.jpg" data-caption="2025/06/02 18:27:17">
-            <img loading="lazy" src="images/P_20250602_182717.jpg" alt="2025/06/02 18:27:17" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_182717.jpg" data-preview="images/P_20250602_182717.jpg" data-caption="2025/06/02 18:27:17">
+            <img loading="lazy" src="images/P_20250602_182717.jpg" alt="2025/06/02 18:27:17" width="960" height="1280">
             <figcaption>2025/06/02 18:27:17</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_185818.jpg" data-caption="2025/06/02 18:58:18">
-            <img loading="lazy" src="images/P_20250602_185818.jpg" alt="2025/06/02 18:58:18" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_185818.jpg" data-preview="images/P_20250602_185818.jpg" data-caption="2025/06/02 18:58:18">
+            <img loading="lazy" src="images/P_20250602_185818.jpg" alt="2025/06/02 18:58:18" width="1280" height="960">
             <figcaption>2025/06/02 18:58:18</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_185834.jpg" data-caption="2025/06/02 18:58:34">
-            <img loading="lazy" src="images/P_20250602_185834.jpg" alt="2025/06/02 18:58:34" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_185834.jpg" data-preview="images/P_20250602_185834.jpg" data-caption="2025/06/02 18:58:34">
+            <img loading="lazy" src="images/P_20250602_185834.jpg" alt="2025/06/02 18:58:34" width="960" height="1280">
             <figcaption>2025/06/02 18:58:34</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_190058.jpg" data-caption="2025/06/02 19:00:58">
-            <img loading="lazy" src="images/P_20250602_190058.jpg" alt="2025/06/02 19:00:58" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_190058.jpg" data-preview="images/P_20250602_190058.jpg" data-caption="2025/06/02 19:00:58">
+            <img loading="lazy" src="images/P_20250602_190058.jpg" alt="2025/06/02 19:00:58" width="960" height="1280">
             <figcaption>2025/06/02 19:00:58</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_190721.jpg" data-caption="2025/06/02 19:07:21">
-            <img loading="lazy" src="images/P_20250602_190721.jpg" alt="2025/06/02 19:07:21" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_190721.jpg" data-preview="images/P_20250602_190721.jpg" data-caption="2025/06/02 19:07:21">
+            <img loading="lazy" src="images/P_20250602_190721.jpg" alt="2025/06/02 19:07:21" width="1280" height="960">
             <figcaption>2025/06/02 19:07:21</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_190733.jpg" data-caption="2025/06/02 19:07:33">
-            <img loading="lazy" src="images/P_20250602_190733.jpg" alt="2025/06/02 19:07:33" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_190733.jpg" data-preview="images/P_20250602_190733.jpg" data-caption="2025/06/02 19:07:33">
+            <img loading="lazy" src="images/P_20250602_190733.jpg" alt="2025/06/02 19:07:33" width="1280" height="960">
             <figcaption>2025/06/02 19:07:33</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_191017.jpg" data-caption="2025/06/02 19:10:17">
-            <img loading="lazy" src="images/P_20250602_191017.jpg" alt="2025/06/02 19:10:17" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_191017.jpg" data-preview="images/P_20250602_191017.jpg" data-caption="2025/06/02 19:10:17">
+            <img loading="lazy" src="images/P_20250602_191017.jpg" alt="2025/06/02 19:10:17" width="960" height="1280">
             <figcaption>2025/06/02 19:10:17</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_193604.jpg" data-caption="2025/06/02 19:36:04">
-            <img loading="lazy" src="images/P_20250602_193604.jpg" alt="2025/06/02 19:36:04" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_193604.jpg" data-preview="images/P_20250602_193604.jpg" data-caption="2025/06/02 19:36:04">
+            <img loading="lazy" src="images/P_20250602_193604.jpg" alt="2025/06/02 19:36:04" width="960" height="1280">
             <figcaption>2025/06/02 19:36:04</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250602_205040.jpg" data-caption="2025/06/02 20:50:40">
-            <img loading="lazy" src="images/P_20250602_205040.jpg" alt="2025/06/02 20:50:40" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250602_205040.jpg" data-preview="images/P_20250602_205040.jpg" data-caption="2025/06/02 20:50:40">
+            <img loading="lazy" src="images/P_20250602_205040.jpg" alt="2025/06/02 20:50:40" width="1280" height="960">
             <figcaption>2025/06/02 20:50:40</figcaption>
           </figure>
       </div>
     </section>
-    <section class="day-section">
+    <section class="section day-section">
       <div class="day-header">
         <p class="eyebrow">&#26053;&#34892;&#26085;&#35352;</p>
-        <h2>Day 7 | &#26053;&#31243;&#25910;&#23614;&#33287;&#36820;&#31243;</h2>
-        <p>&#26368;&#24460;&#19968;&#22825;&#30340;&#35352;&#37636;&#20687;&#26159;&#25226;&#26053;&#34892;&#24930;&#24930;&#25910;&#36914;&#30456;&#31751;&#35041;&#12290;&#24373;&#25976;&#36611;&#23569;&#65292;&#20302;&#20294;&#24456;&#26377;&#32480;&#26463;&#24863;&#12290;</p>
+        <h2>Day 7 | &#25226;&#26053;&#31243;&#22909;&#22909;&#25910;&#36914;&#30456;&#31751;</h2>
+        <p>&#26368;&#24460;&#19968;&#22825;&#30340;&#31680;&#22863;&#27604;&#36611;&#23433;&#38748;&#65292;&#20778;&#20687;&#25226;&#21069;&#24190;&#22825;&#30340;&#26053;&#31243;&#24930;&#24930;&#25910;&#26463;&#65292;&#25226;&#22238;&#25014;&#30041;&#22312;&#26368;&#24460;&#30340;&#29031;&#29255;&#35041;&#12290;</p>
       </div>
       <div class="masonry">
-          <figure class="photo-card" data-src="images/P_20250603_095130.jpg" data-caption="2025/06/03 09:51:30">
-            <img loading="lazy" src="images/P_20250603_095130.jpg" alt="2025/06/03 09:51:30" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_095130.jpg" data-preview="images/P_20250603_095130.jpg" data-caption="2025/06/03 09:51:30">
+            <img loading="lazy" src="images/P_20250603_095130.jpg" alt="2025/06/03 09:51:30" width="1280" height="960">
             <figcaption>2025/06/03 09:51:30</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_154013.jpg" data-caption="2025/06/03 15:40:13">
-            <img loading="lazy" src="images/P_20250603_154013.jpg" alt="2025/06/03 15:40:13" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_154013.jpg" data-preview="images/P_20250603_154013.jpg" data-caption="2025/06/03 15:40:13">
+            <img loading="lazy" src="images/P_20250603_154013.jpg" alt="2025/06/03 15:40:13" width="960" height="1280">
             <figcaption>2025/06/03 15:40:13</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_162109.jpg" data-caption="2025/06/03 16:21:09">
-            <img loading="lazy" src="images/P_20250603_162109.jpg" alt="2025/06/03 16:21:09" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_162109.jpg" data-preview="images/P_20250603_162109.jpg" data-caption="2025/06/03 16:21:09">
+            <img loading="lazy" src="images/P_20250603_162109.jpg" alt="2025/06/03 16:21:09" width="960" height="1280">
             <figcaption>2025/06/03 16:21:09</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_182214.jpg" data-caption="2025/06/03 18:22:14">
-            <img loading="lazy" src="images/P_20250603_182214.jpg" alt="2025/06/03 18:22:14" width="640" height="360">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_182214.jpg" data-preview="images/P_20250603_182214.jpg" data-caption="2025/06/03 18:22:14">
+            <img loading="lazy" src="images/P_20250603_182214.jpg" alt="2025/06/03 18:22:14" width="1280" height="720">
             <figcaption>2025/06/03 18:22:14</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_193039.jpg" data-caption="2025/06/03 19:30:39">
-            <img loading="lazy" src="images/P_20250603_193039.jpg" alt="2025/06/03 19:30:39" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_193039.jpg" data-preview="images/P_20250603_193039.jpg" data-caption="2025/06/03 19:30:39">
+            <img loading="lazy" src="images/P_20250603_193039.jpg" alt="2025/06/03 19:30:39" width="1280" height="960">
             <figcaption>2025/06/03 19:30:39</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_203331.jpg" data-caption="2025/06/03 20:33:31">
-            <img loading="lazy" src="images/P_20250603_203331.jpg" alt="2025/06/03 20:33:31" width="360" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_203331.jpg" data-preview="images/P_20250603_203331.jpg" data-caption="2025/06/03 20:33:31">
+            <img loading="lazy" src="images/P_20250603_203331.jpg" alt="2025/06/03 20:33:31" width="960" height="1280">
             <figcaption>2025/06/03 20:33:31</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_212012.jpg" data-caption="2025/06/03 21:20:12">
-            <img loading="lazy" src="images/P_20250603_212012.jpg" alt="2025/06/03 21:20:12" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_212012.jpg" data-preview="images/P_20250603_212012.jpg" data-caption="2025/06/03 21:20:12">
+            <img loading="lazy" src="images/P_20250603_212012.jpg" alt="2025/06/03 21:20:12" width="720" height="1280">
             <figcaption>2025/06/03 21:20:12</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_212028.jpg" data-caption="2025/06/03 21:20:28">
-            <img loading="lazy" src="images/P_20250603_212028.jpg" alt="2025/06/03 21:20:28" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_212028.jpg" data-preview="images/P_20250603_212028.jpg" data-caption="2025/06/03 21:20:28">
+            <img loading="lazy" src="images/P_20250603_212028.jpg" alt="2025/06/03 21:20:28" width="720" height="1280">
             <figcaption>2025/06/03 21:20:28</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_212131.jpg" data-caption="2025/06/03 21:21:31">
-            <img loading="lazy" src="images/P_20250603_212131.jpg" alt="2025/06/03 21:21:31" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_212131.jpg" data-preview="images/P_20250603_212131.jpg" data-caption="2025/06/03 21:21:31">
+            <img loading="lazy" src="images/P_20250603_212131.jpg" alt="2025/06/03 21:21:31" width="720" height="1280">
             <figcaption>2025/06/03 21:21:31</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_212135.jpg" data-caption="2025/06/03 21:21:35">
-            <img loading="lazy" src="images/P_20250603_212135.jpg" alt="2025/06/03 21:21:35" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_212135.jpg" data-preview="images/P_20250603_212135.jpg" data-caption="2025/06/03 21:21:35">
+            <img loading="lazy" src="images/P_20250603_212135.jpg" alt="2025/06/03 21:21:35" width="720" height="1280">
             <figcaption>2025/06/03 21:21:35</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_212136.jpg" data-caption="2025/06/03 21:21:36">
-            <img loading="lazy" src="images/P_20250603_212136.jpg" alt="2025/06/03 21:21:36" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_212136.jpg" data-preview="images/P_20250603_212136.jpg" data-caption="2025/06/03 21:21:36">
+            <img loading="lazy" src="images/P_20250603_212136.jpg" alt="2025/06/03 21:21:36" width="720" height="1280">
             <figcaption>2025/06/03 21:21:36</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_212137.jpg" data-caption="2025/06/03 21:21:37">
-            <img loading="lazy" src="images/P_20250603_212137.jpg" alt="2025/06/03 21:21:37" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_212137.jpg" data-preview="images/P_20250603_212137.jpg" data-caption="2025/06/03 21:21:37">
+            <img loading="lazy" src="images/P_20250603_212137.jpg" alt="2025/06/03 21:21:37" width="720" height="1280">
             <figcaption>2025/06/03 21:21:37</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_232710.jpg" data-caption="2025/06/03 23:27:10">
-            <img loading="lazy" src="images/P_20250603_232710.jpg" alt="2025/06/03 23:27:10" width="640" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_232710.jpg" data-preview="images/P_20250603_232710.jpg" data-caption="2025/06/03 23:27:10">
+            <img loading="lazy" src="images/P_20250603_232710.jpg" alt="2025/06/03 23:27:10" width="1280" height="960">
             <figcaption>2025/06/03 23:27:10</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_233628.jpg" data-caption="2025/06/03 23:36:28">
-            <img loading="lazy" src="images/P_20250603_233628.jpg" alt="2025/06/03 23:36:28" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_233628.jpg" data-preview="images/P_20250603_233628.jpg" data-caption="2025/06/03 23:36:28">
+            <img loading="lazy" src="images/P_20250603_233628.jpg" alt="2025/06/03 23:36:28" width="720" height="1280">
             <figcaption>2025/06/03 23:36:28</figcaption>
           </figure>
-          <figure class="photo-card" data-src="images/P_20250603_233628_1.jpg" data-caption="2025/06/03 23:36:28">
-            <img loading="lazy" src="images/P_20250603_233628_1.jpg" alt="2025/06/03 23:36:28" width="270" height="480">
+          <figure class="photo-card" data-fullsrc="originals/P_20250603_233628_1.jpg" data-preview="images/P_20250603_233628_1.jpg" data-caption="2025/06/03 23:36:28">
+            <img loading="lazy" src="images/P_20250603_233628_1.jpg" alt="2025/06/03 23:36:28" width="720" height="1280">
             <figcaption>2025/06/03 23:36:28</figcaption>
           </figure>
       </div>
@@ -1366,6 +1470,7 @@
       <div class="viewer-bar">
         <div id="viewerCaption"></div>
         <div class="viewer-actions">
+          <a id="openOriginal" href="#" target="_blank" rel="noopener noreferrer">&#21478;&#38283;&#21407;&#22294;</a>
           <button type="button" id="prevBtn">&#19978;&#19968;&#24373;</button>
           <button type="button" id="nextBtn">&#19979;&#19968;&#24373;</button>
           <button type="button" id="closeBtn">&#38364;&#38281;</button>
@@ -1382,15 +1487,17 @@
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const closeBtn = document.getElementById('closeBtn');
+    const openOriginal = document.getElementById('openOriginal');
     let currentIndex = 0;
 
     function render(index) {
       const item = cards[index];
       if (!item) return;
       currentIndex = index;
-      viewerImage.src = item.dataset.src;
+      viewerImage.src = item.dataset.fullsrc;
       viewerImage.alt = item.dataset.caption;
       viewerCaption.innerHTML = item.dataset.caption;
+      openOriginal.href = item.dataset.fullsrc;
     }
 
     function openViewer(index) {
